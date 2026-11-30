@@ -27,10 +27,14 @@ text{font-family:Geist, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
 <rect width="1200" height="420" fill="url(#lat)" opacity="0.2"/>
 <g mask="url(#sweep)"><rect width="1200" height="420" fill="url(#lat)" opacity=".75"/></g>
 </g>
-<text id="raz" x="62" y="150" font-size="124" font-weight="700" letter-spacing="-6.8" fill="#ecece9">raz</text>
-<circle cx="259.0" cy="133.3" r="16.7" fill="url(#dot)"/>
-<text x="66" y="214" font-size="34" font-weight="600" letter-spacing="-.6" fill="#ecece9">Agentic engineering, with the guardrails built in.</text>
-<text x="66" y="260" font-size="25" font-weight="400" fill="#ecece9">Razvan Mocanu · Principal engineer, London</text>
+<g transform="translate(62.0 29.7) scale(0.7614) translate(-14 -14)" fill="#ecece9" color="#ecece9"><path fill-rule="evenodd" d="M39 129C34 118 32 105 35 91C37 78 43 64 53 54C65 42 78 37 94 35C107 25 127 22 145 25C165 28 181 36 192 48C207 59 215 75 216 92C218 108 214 122 207 132C201 123 197 112 193 102C189 92 184 85 178 81C168 84 158 92 148 101C139 109 130 112 121 112C104 108 90 98 78 88C68 96 62 109 58 120C54 131 49 138 44 142Z
+M151 37C133 42 123 62 123 94C115 80 115 66 121 54C126 44 137 38 151 37Z
+M176 50C156 55 145 69 139 89C151 76 163 69 173 63C177 60 178 55 176 50Z
+M97 52C76 57 60 71 55 91C67 75 81 66 99 61C102 60 104 57 105 54Z"/><path d="M47 153L55 176C57 183 61 189 68 195L103 221C108 225 113 226 121 226H136C144 226 149 224 154 220L185 194C192 188 197 181 200 171L206 151" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path d="M64 139C76 132 87 133 98 137L111 144C100 147 89 141 80 141L64 142Z M188 138C175 132 164 132 153 137L140 144C151 146 162 141 171 140L188 141Z"/></g>
+<text id="raz" x="248.8" y="150" font-size="124" font-weight="700" letter-spacing="-6.8" fill="#ecece9">raz</text>
+<circle cx="442.8" cy="136.3" r="13.7" fill="#ecece9"/>
+<text x="66" y="242" font-size="34" font-weight="600" letter-spacing="-.6" fill="#ecece9">Agentic engineering, with the guardrails built in.</text>
+<text x="66" y="286" font-size="25" font-weight="400" fill="#ecece9">Razvan Mocanu · Principal engineer, London</text>
 <text x="1136" y="368" text-anchor="end" font-size="20" fill="#bcbcb6">The Telegraph · Formula 1 · Shell · Pearson · Atos · Ladbrokes Coral</text>
 <text x="1136" y="398" text-anchor="end" font-size="20" font-weight="600" fill="#ff9d6e">raz.engineer</text>
 </g>

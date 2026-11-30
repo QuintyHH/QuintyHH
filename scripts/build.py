@@ -6,13 +6,22 @@ Writes a light and a dark version of the banner, stack, Iris, Lex and graph
 images. Geist is embedded in each SVG, because GitHub shows them as images and
 images cannot load web fonts.
 """
-import base64, io, os, textwrap
+import base64, io, os, re, textwrap
 from html import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(HERE, '..', 'assets')
 FONT = base64.b64encode(open(os.path.join(HERE, 'fonts', 'geist-latin-wght-normal.woff2'), 'rb').read()).decode()
 DOT_X = 259.0  # centre of the wordmark's full stop, measured from Geist's "raz" at 124px
+DOT_R = 16.7 * 0.82  # the full stop drawn a touch smaller than the site's, as the ink dot reads heavier here
+# the front-sweep mark, kept exactly as drawn in scripts/front-sweep.svg
+SWEEP = ''.join(re.findall(r'<path[^>]*/>', open(os.path.join(HERE, 'front-sweep.svg'), encoding='utf-8').read(), re.S))
+
+
+def sweep(x, top, height, ink):
+    """The mark at a given height, set beside the wordmark as on raz.engineer."""
+    return (f'<g transform="translate({x:.1f} {top:.1f}) scale({height / 228:.4f}) translate(-14 -14)" '
+            f'fill="{ink}" color="{ink}">{SWEEP}</g>\n')
 
 THEMES = {
     'light': dict(bg='#f7f7f5', surface='#ffffff', ink='#22221f', ink2='#4a4a45', muted='#65655f',
@@ -52,6 +61,8 @@ def lines(x, y, text, width, size, lh, fill, weight=400):
 
 def banner(t):
     w, h = 1200, 420
+    mark_h = 1.4 * 124
+    shift = mark_h * 216 / 228 + 0.18 * 124  # the mark's width plus a 0.18em gap
     a, b, c, d, base = t['band']
     band_pts = f'0,0 1200,0 1200,{h - 168.6} 0,{h}'  # bottom edge at the site's 8 degree slant
     css = ('.shine{animation:shine 7s cubic-bezier(.45,0,.2,1) infinite}'
@@ -75,10 +86,11 @@ def banner(t):
         s += f'<rect width="{w}" height="{h}" fill="url(#b{i})"/>\n'
     s += (f'<rect width="{w}" height="{h}" fill="url(#lat)" opacity="{t["dots_a"]}"/>\n'
           f'<g mask="url(#sweep)"><rect width="{w}" height="{h}" fill="url(#lat)" opacity=".75"/></g>\n</g>\n'
-          f'<text id="raz" x="62" y="150" font-size="124" font-weight="700" letter-spacing="-6.8" fill="{t["ink"]}">raz</text>\n'
-          f'<circle cx="{DOT_X}" cy="{150 - 16.7}" r="16.7" fill="url(#dot)"/>\n'
-          f'<text x="66" y="214" font-size="34" font-weight="600" letter-spacing="-.6" fill="{t["ink"]}">Agentic engineering, with the guardrails built in.</text>\n'
-          f'<text x="66" y="260" font-size="25" font-weight="400" fill="{t["ink"]}">Razvan Mocanu · Principal engineer, London</text>\n'
+          + sweep(62, 150 - 0.27 * 124 - mark_h / 2, mark_h, t["ink"]) +
+          f'<text id="raz" x="{62 + shift:.1f}" y="150" font-size="124" font-weight="700" letter-spacing="-6.8" fill="{t["ink"]}">raz</text>\n'
+          f'<circle cx="{DOT_X + shift - 16.7 + DOT_R:.1f}" cy="{150 - DOT_R:.1f}" r="{DOT_R:.1f}" fill="{t["ink"]}"/>\n'  # the gradient dot would vanish into the band
+          f'<text x="66" y="242" font-size="34" font-weight="600" letter-spacing="-.6" fill="{t["ink"]}">Agentic engineering, with the guardrails built in.</text>\n'
+          f'<text x="66" y="286" font-size="25" font-weight="400" fill="{t["ink"]}">Razvan Mocanu · Principal engineer, London</text>\n'
           f'<text x="1136" y="{h - 52}" text-anchor="end" font-size="20" fill="{t["ink2"]}">The Telegraph · Formula 1 · Shell · Pearson · Atos · Ladbrokes Coral</text>\n'
           f'<text x="1136" y="{h - 22}" text-anchor="end" font-size="20" font-weight="600" fill="{t["accent"]}">raz.engineer</text>\n'
           '</g>\n'
