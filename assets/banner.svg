@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Razvan. Principal Software Engineer at The Telegraph. I build AI agents.">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Raz. Principal Software Engineer at The Telegraph. I build AI agents.">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#120a06"/>
@@ -69,7 +69,7 @@
     <circle cx="968" cy="278" r="9" class="n p d5"/>
     <circle cx="912" cy="40" r="7" class="n p"/>
 
-    <text x="64" y="150" class="t in" font-size="84" font-weight="800" fill="url(#ink)">Razvan</text>
+    <text x="64" y="150" class="t in" font-size="84" font-weight="800" fill="url(#ink)">Raz</text>
     <text x="67" y="202" class="t in2" font-size="26" fill="#e5e7eb">Principal Software Engineer · The Telegraph</text>
     <text x="67" y="246" class="t in3" font-size="26" font-weight="600" fill="#fb923c">I build AI agents.</text>
   </g>

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Razvan. Principal Software Engineer at The Telegraph. I build AI agents." width="100%">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner.svg"><img src="assets/banner-light.svg" alt="Raz. Principal Software Engineer at The Telegraph. I build AI agents." width="100%"></picture>
 </p>
 
 <p align="center">
@@ -20,10 +20,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/iris.svg" alt="Iris. Creator and lead, The Telegraph. The Telegraph's AI teammate: governed, provider-neutral, and at home in desktop, Slack, GitHub, the web and coding tools. It now has opinions. Some of them aren't mine." width="49%">
-  <img src="assets/lex.svg" alt="Lex. Side project. Routes work to specialist AI agents through structured workflows, with a policy engine, cost tracking and full observability. What a free weekend with no supervision gets you." width="49%">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/iris.svg"><img src="assets/iris-light.svg" alt="Iris. Creator and lead, The Telegraph. The Telegraph's AI teammate: governed, provider-neutral, and at home in desktop, Slack, GitHub, the web and coding tools. It now has opinions. Some of them aren't mine." width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lex.svg"><img src="assets/lex-light.svg" alt="Lex. Side project. Routes work to specialist AI agents through structured workflows, with a policy engine, cost tracking and full observability. What a free weekend with no supervision gets you." width="49%"></picture>
 </p>
 
 <p align="center">
-  <img src="assets/graph.svg" alt="It's green. The public repos aren't. Draw your own conclusions." width="100%">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/graph.svg"><img src="assets/graph-light.svg" alt="The graph is a snitch. Everything else is classified." width="100%"></picture>
 </p>
