@@ -51,16 +51,16 @@ def lines(x, y, text, width, size, lh, fill, weight=400):
 # ---------------------------------------------------------------- banner
 
 def banner(t):
-    w, h = 1200, 340
+    w, h = 1200, 420
     a, b, c, d, base = t['band']
-    band_pts = '0,0 1200,0 1200,171.4 0,340'  # bottom edge at the site's 8 degree slant
+    band_pts = f'0,0 1200,0 1200,{h - 168.6} 0,{h}'  # bottom edge at the site's 8 degree slant
     css = ('.shine{animation:shine 7s cubic-bezier(.45,0,.2,1) infinite}'
            '@keyframes shine{from{transform:translateX(-700px)}to{transform:translateX(1500px)}}\n')
     s = head(w, h, "raz. Razvan Mocanu, principal engineer in London, 20+ years on the web. Agentic engineering, with the guardrails built in.", t, css)
     blobs = [(0.14, 0.42, 0.57, 0.82, a), (0.42, 0.28, 0.63, 0.9, b), (0.70, 0.46, 0.6, 0.82, c), (0.92, 0.22, 0.51, 0.75, d)]
     for i, (cx, cy, rx, ry, col) in enumerate(blobs):
-        s += (f'<radialGradient id="b{i}" gradientUnits="userSpaceOnUse" cx="{cx * w}" cy="{cy * 340}" r="{rx * w}" '
-              f'gradientTransform="translate({cx * w} {cy * 340}) scale(1 {ry * 340 / (rx * w):.3f}) translate({-cx * w} {-cy * 340})">'
+        s += (f'<radialGradient id="b{i}" gradientUnits="userSpaceOnUse" cx="{cx * w}" cy="{cy * h}" r="{rx * w}" '
+              f'gradientTransform="translate({cx * w} {cy * h}) scale(1 {ry * h / (rx * w):.3f}) translate({-cx * w} {-cy * h})">'
               f'<stop offset="0" stop-color="{col}"/><stop offset=".7" stop-color="{col}" stop-opacity="0"/></radialGradient>\n')
     s += (f'<pattern id="lat" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">'
           f'<circle cx="12" cy="12" r="1.25" fill="{t["dots"]}"/></pattern>\n'
@@ -77,10 +77,10 @@ def banner(t):
           f'<g mask="url(#sweep)"><rect width="{w}" height="{h}" fill="url(#lat)" opacity=".75"/></g>\n</g>\n'
           f'<text id="raz" x="62" y="150" font-size="124" font-weight="700" letter-spacing="-6.8" fill="{t["ink"]}">raz</text>\n'
           f'<circle cx="{DOT_X}" cy="{150 - 16.7}" r="16.7" fill="url(#dot)"/>\n'
-          f'<text x="66" y="206" font-size="27" font-weight="600" letter-spacing="-.4" fill="{t["ink"]}">Agentic engineering, with the guardrails built in.</text>\n'
-          f'<text x="66" y="242" font-size="20" font-weight="400" fill="{t["ink"]}">Razvan Mocanu · Principal engineer, London</text>\n'
-          f'<text x="1136" y="284" text-anchor="end" font-size="16" fill="{t["ink2"]}">The Telegraph · Formula 1 · Shell · Pearson · Atos · Ladbrokes Coral</text>\n'
-          f'<text x="1136" y="312" text-anchor="end" font-size="16" font-weight="600" fill="{t["accent"]}">raz.engineer</text>\n'
+          f'<text x="66" y="214" font-size="34" font-weight="600" letter-spacing="-.6" fill="{t["ink"]}">Agentic engineering, with the guardrails built in.</text>\n'
+          f'<text x="66" y="260" font-size="25" font-weight="400" fill="{t["ink"]}">Razvan Mocanu · Principal engineer, London</text>\n'
+          f'<text x="1136" y="{h - 52}" text-anchor="end" font-size="20" fill="{t["ink2"]}">The Telegraph · Formula 1 · Shell · Pearson · Atos · Ladbrokes Coral</text>\n'
+          f'<text x="1136" y="{h - 22}" text-anchor="end" font-size="20" font-weight="600" fill="{t["accent"]}">raz.engineer</text>\n'
           '</g>\n'
           f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12" fill="none" stroke="{t["line"]}"/>\n</svg>\n')
     return s
@@ -96,16 +96,23 @@ STACK = [
 ]
 
 
+# GitHub shows a full-width image at about 70% of its 1200 units, so text is drawn at about
+# 1.4 times the size it should read at: body 21 reads near 15px, labels 19 near 13px.
+
 def stack(t):
-    w, h = 1200, 236
+    w = 1200
     label = 'Stack. ' + ' '.join(f'{a}: {b}.' for a, b in STACK)
+    col, gap, x0, lh = 540, 40, 40, 31
+    wrap = [textwrap.wrap(body, 48, break_on_hyphens=False) for _, body in STACK]
+    row_h = [52 + 36 + max(len(wrap[i]), len(wrap[i + 1])) * lh for i in (0, 2)]
+    h = 40 + row_h[0] + 28 + row_h[1] + 10
     s = head(w, h, label, t) + '</defs>\n' + card(w, h, t)
-    col, gap, x0 = 254, 34, 40
     for i, (title, body) in enumerate(STACK):
-        x = x0 + i * (col + gap)
-        s += f'<rect x="{x}" y="40" width="{col}" height="1" fill="{t["line"]}"/>\n'
-        s += f'<text x="{x}" y="76" font-size="18" font-weight="600" letter-spacing="-.2" fill="{t["ink"]}">{escape(title)}</text>\n'
-        s += lines(x, 106, body, 30, 15.5, 24, t['ink2'])[0]
+        x = x0 + (i % 2) * (col + gap)
+        y = 40 + (0 if i < 2 else row_h[0] + 28)
+        s += f'<rect x="{x}" y="{y}" width="{col}" height="1" fill="{t["line"]}"/>\n'
+        s += f'<text x="{x}" y="{y + 44}" font-size="24" font-weight="600" letter-spacing="-.3" fill="{t["ink"]}">{escape(title)}</text>\n'
+        s += lines(x, y + 44 + 40, body, 48, 21, lh, t['ink2'])[0]
     return s + '</svg>\n'
 
 
@@ -116,17 +123,22 @@ AVATARS = {key: base64.b64encode(open(os.path.join(HERE, 'avatars', f'{key}.png'
            for key in ('iris', 'lex')}
 
 
-def project(t, key, title, meta, body, aside):
-    w, h = 590, 286
+BODY_WRAP, BODY_LH = 48, 32
+
+
+def project(t, key, title, meta, body, aside, n_lines):
+    # both cards sit side by side, so they share the height of the one with more lines
+    w = 590
+    rule2 = 154 + (n_lines - 1) * BODY_LH + 32
+    h = rule2 + 70
     s = head(w, h, f'{title}. {meta}. {body} {aside}', t) + '</defs>\n' + card(w, h, t)
-    s += f'<image x="24" y="24" width="52" height="52" href="data:image/png;base64,{AVATARS[key]}"/>\n'
-    s += f'<text x="88" y="48" font-size="21" font-weight="600" letter-spacing="-.3" fill="{t["ink"]}">{escape(title)}</text>\n'
-    s += f'<text x="88" y="69" font-size="14" fill="{t["muted"]}">{escape(meta)}</text>\n'
-    s += f'<rect x="28" y="96" width="{w - 56}" height="1" fill="{t["soft"]}"/>\n'
-    body_svg, n = lines(28, 132, body, 62, 16.5, 26, t['ink2'])
-    s += body_svg
-    s += f'<rect x="28" y="{h - 62}" width="{w - 56}" height="1" fill="{t["soft"]}"/>\n'
-    s += f'<text x="28" y="{h - 28}" font-size="15" font-weight="500" fill="{t["ink"]}">{escape(aside)}</text>\n'
+    s += f'<image x="24" y="24" width="68" height="68" href="data:image/png;base64,{AVATARS[key]}"/>\n'
+    s += f'<text x="106" y="54" font-size="28" font-weight="600" letter-spacing="-.4" fill="{t["ink"]}">{escape(title)}</text>\n'
+    s += f'<text x="106" y="83" font-size="19" fill="{t["muted"]}">{escape(meta)}</text>\n'
+    s += f'<rect x="28" y="114" width="{w - 56}" height="1" fill="{t["soft"]}"/>\n'
+    s += lines(28, 154, body, BODY_WRAP, 21, BODY_LH, t['ink2'])[0]
+    s += f'<rect x="28" y="{rule2}" width="{w - 56}" height="1" fill="{t["soft"]}"/>\n'
+    s += f'<text x="28" y="{rule2 + 42}" font-size="20" font-weight="500" fill="{t["ink"]}">{escape(aside)}</text>\n'
     return s + '</svg>\n'
 
 
@@ -142,17 +154,18 @@ def graph(t, cells):
         anim = f' class="c" style="animation-delay:-{(i * 0.07) % 3.2:.2f}s"' if level else ''
         s += f'<rect x="{x}" y="{y}" width="12" height="12" rx="2.5" fill="{t["levels"][level]}"{anim}/>'
     tx = 40 + (len(cells) // 5) * 16 + 40  # the text starts one gap after the last column
-    s += (f'\n<text x="{tx}" y="56" font-size="24" font-weight="600" letter-spacing="-.4" fill="{t["ink"]}">The squares are public.</text>\n'
-          f'<text x="{tx}" y="86" font-size="18" fill="{t["ink2"]}">The work behind them stays private.</text>\n</svg>\n')
+    s += (f'\n<text x="{tx}" y="54" font-size="29" font-weight="600" letter-spacing="-.5" fill="{t["ink"]}">The squares are public.</text>\n'
+          f'<text x="{tx}" y="90" font-size="22" fill="{t["ink2"]}">The work behind them stays private.</text>\n</svg>\n')
     return s
 
 
-# the graph strip: 49 weeks of 5 days, column by column, each a level from 0 (empty) to 4
+# the graph strip: weeks of 5 days, column by column, each a level from 0 (empty) to 4.
+# The first 40 weeks are drawn, which leaves room for the line beside them.
 GRAPH = ('0332434240343444232244032402412232344333224021022344430102322401422431'
          '1430024044333243332442234114332302002024031442440234124400422443444330'
          '4423033224130243043322130403322224333310440344012303424242223403432242'
          '42333343433042203234444204434324023')
-cells = [int(level) for level in GRAPH]
+cells = [int(level) for level in GRAPH[:40 * 5]]
 
 PROJECTS = {
     'iris': ('Iris', 'Creator and lead, The Telegraph',
@@ -162,12 +175,13 @@ PROJECTS = {
             'Routes work to specialist AI agents through structured workflows, with a policy engine, cost tracking and full observability.',
             'Every agent has a job. Every token has a receipt.'),
 }
+n_lines = max(len(textwrap.wrap(body, BODY_WRAP, break_on_hyphens=False)) for _, _, body, _ in PROJECTS.values())
 
 for name, t in THEMES.items():
     suffix = '' if name == 'dark' else '-light'
     files = {f'banner{suffix}.svg': banner(t), f'stack{suffix}.svg': stack(t), f'graph{suffix}.svg': graph(t, cells)}
     for key, args in PROJECTS.items():
-        files[f'{key}{suffix}.svg'] = project(t, key, *args)
+        files[f'{key}{suffix}.svg'] = project(t, key, *args, n_lines=n_lines)
     for fname, content in files.items():
         io.open(os.path.join(OUT_DIR, fname), 'w', encoding='utf-8', newline='\n').write(content)
 print('written', sorted(os.listdir(OUT_DIR)))
