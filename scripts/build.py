@@ -116,18 +116,24 @@ def stack(t):
     label = 'Stack. ' + ' '.join(f'{a}: {b}.' for a, b in STACK)
     col, gap, x0, lh = 540, 40, 40, 31
     wrap = [textwrap.wrap(body, 48, break_on_hyphens=False) for _, body in STACK]
-    row_h = [52 + 36 + max(len(wrap[i]), len(wrap[i + 1])) * lh for i in (0, 2)]
-    # the first row starts near the card's top edge; only the rules between the rows remain
-    top = 14
-    h = top + row_h[0] + 28 + row_h[1] + 10
+    n = [max(len(wrap[i]), len(wrap[i + 1])) for i in (0, 2)]
+    # Spacing comes from where the text is drawn. y is a row's title baseline: the title's box
+    # starts 24 above it, and the last body line ends 46 + (lines - 1) * lh below it. The rules
+    # between the rows sit with the same gap above and below, and the card has the same padding
+    # top and bottom.
+    pad, rule_gap = 34, 36
+    y1 = pad + 24
+    rule = y1 + 46 + (n[0] - 1) * lh + rule_gap
+    y2 = rule + rule_gap + 24
+    h = y2 + 46 + (n[1] - 1) * lh + pad
     s = head(w, h, label, t) + '</defs>\n' + card(w, h, t)
     for i, (title, body) in enumerate(STACK):
         x = x0 + (i % 2) * (col + gap)
-        y = top + (0 if i < 2 else row_h[0] + 28)
+        y = y1 if i < 2 else y2
         if i >= 2:
-            s += f'<rect x="{x}" y="{y}" width="{col}" height="1" fill="{t["line"]}"/>\n'
-        s += f'<text x="{x}" y="{y + 44}" font-size="24" font-weight="600" letter-spacing="-.3" fill="{t["ink"]}">{escape(title)}</text>\n'
-        s += lines(x, y + 44 + 40, body, 48, 21, lh, t['ink2'])[0]
+            s += f'<rect x="{x}" y="{rule}" width="{col}" height="1" fill="{t["line"]}"/>\n'
+        s += f'<text x="{x}" y="{y}" font-size="24" font-weight="600" letter-spacing="-.3" fill="{t["ink"]}">{escape(title)}</text>\n'
+        s += lines(x, y + 40, body, 48, 21, lh, t['ink2'])[0]
     return s + '</svg>\n'
 
 
