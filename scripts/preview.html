@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Profile preview</title>
+<!-- Open this file in a browser after running build.py: it lays the images out as GitHub does, light and dark side by side. -->
+<style>
+  body { margin: 0; display: grid; grid-template-columns: 1fr 1fr; font-family: -apple-system, "Segoe UI", sans-serif; }
+  .col { padding: 24px; }
+  .light { background: #ffffff; color: #1f2328; }
+  .dark { background: #0d1117; color: #e6edf3; }
+  .readme { max-width: 880px; margin: 0 auto; text-align: center; }
+  img { display: inline-block; vertical-align: top; }
+  p { margin: 0 0 16px; font-size: 14px; }
+</style>
+<div class="col light"><div class="readme" data-suffix="-light"></div></div>
+<div class="col dark"><div class="readme" data-suffix=""></div></div>
+<script>
+  for (const box of document.querySelectorAll(".readme")) {
+    const s = box.dataset.suffix, a = (n) => `../assets/${n}${s}.svg?v=${Date.now()}`;
+    box.innerHTML = `
+      <p><img src="${a("banner")}" width="100%"></p>
+      <p><em>Code therapist. I listen, I nod, then I delete half of it.</em><br><em>Known at The Telegraph as PandoRAZ box: ask one question, get forty minutes.</em></p>
+      <p><img src="${a("stack")}" width="100%"></p>
+      <p><img src="${a("iris")}" width="49%"> <img src="${a("lex")}" width="49%"></p>
+      <p><img src="${a("graph")}" width="100%"></p>`;
+  }
+</script>
