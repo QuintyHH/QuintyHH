@@ -15,8 +15,6 @@ browser to see them laid out as GitHub shows them, side by side.
   and the graph pattern.
 - **Colours** are the site's tokens, in `THEMES`.
 - **The face** (`front-sweep.svg`) is used exactly as drawn; the banner only scales and places it.
-- **Avatars** (`avatars/`) are Iris's and Lex's own, embedded in their cards for the same reason
-  as the font.
 - **Geist** (`fonts/`) is embedded in every SVG, because GitHub shows them as images and an
   image cannot load a web font. It is licensed under the SIL Open Font License, in
   `fonts/OFL.txt`.

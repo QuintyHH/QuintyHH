@@ -102,9 +102,9 @@ def banner(t):
 
 STACK = [
     ('Agentic engineering', 'Claude Code, Codex, Copilot and Cursor harnesses and hooks, MCP, classifiers and routing, agentic RAG, evals, sandboxed execution'),
-    ('Full-stack', 'TypeScript, React, Next.js, Node.js, React Native, GraphQL, tRPC, PostgreSQL, Spanner, BigQuery'),
-    ('Platform', 'GCP Cloud Run, AWS, Azure, Vercel, Terraform, Kubernetes, GitHub Actions, Turborepo, Akamai'),
-    ('Quality and observability', 'Playwright, Cypress, Jest, Snyk, SonarQube, SBOM and provenance, OpenTelemetry, Dash0, Datadog'),
+    ('Full-stack', 'TypeScript, React, Next.js, Node.js, React Native, GraphQL, tRPC, PostgreSQL, distributed databases, data warehouses'),
+    ('Platform', 'Google Cloud, AWS, Azure, Vercel, Kubernetes, serverless containers, Terraform, GitHub Actions, Turborepo, CDNs and edge caching'),
+    ('Quality and observability', 'Playwright, Cypress, Jest, security scanning, static analysis, SBOM and provenance, OpenTelemetry, tracing and alerting'),
 ]
 
 
@@ -130,23 +130,17 @@ def stack(t):
 
 # ----------------------------------------------------------- project cards
 
-# each project's own avatar, embedded because GitHub shows these SVGs as images
-AVATARS = {key: base64.b64encode(open(os.path.join(HERE, 'avatars', f'{key}.png'), 'rb').read()).decode()
-           for key in ('iris', 'lex')}
-
-
 BODY_WRAP, BODY_LH = 48, 32
 
 
-def project(t, key, title, meta, body, aside, n_lines):
+def project(t, title, meta, body, aside, n_lines):
     # both cards sit side by side, so they share the height of the one with more lines
     w = 590
     rule2 = 154 + (n_lines - 1) * BODY_LH + 32
     h = rule2 + 70
     s = head(w, h, f'{title}. {meta}. {body} {aside}', t) + '</defs>\n' + card(w, h, t)
-    s += f'<image x="24" y="24" width="68" height="68" href="data:image/png;base64,{AVATARS[key]}"/>\n'
-    s += f'<text x="106" y="54" font-size="28" font-weight="600" letter-spacing="-.4" fill="{t["ink"]}">{escape(title)}</text>\n'
-    s += f'<text x="106" y="83" font-size="19" fill="{t["muted"]}">{escape(meta)}</text>\n'
+    s += f'<text x="28" y="54" font-size="28" font-weight="600" letter-spacing="-.4" fill="{t["ink"]}">{escape(title)}</text>\n'
+    s += f'<text x="28" y="83" font-size="19" fill="{t["muted"]}">{escape(meta)}</text>\n'
     s += f'<rect x="28" y="114" width="{w - 56}" height="1" fill="{t["soft"]}"/>\n'
     s += lines(28, 154, body, BODY_WRAP, 21, BODY_LH, t['ink2'])[0]
     s += f'<rect x="28" y="{rule2}" width="{w - 56}" height="1" fill="{t["soft"]}"/>\n'
@@ -193,7 +187,7 @@ for name, t in THEMES.items():
     suffix = '' if name == 'dark' else '-light'
     files = {f'banner{suffix}.svg': banner(t), f'stack{suffix}.svg': stack(t), f'graph{suffix}.svg': graph(t, cells)}
     for key, args in PROJECTS.items():
-        files[f'{key}{suffix}.svg'] = project(t, key, *args, n_lines=n_lines)
+        files[f'{key}{suffix}.svg'] = project(t, *args, n_lines=n_lines)
     for fname, content in files.items():
         io.open(os.path.join(OUT_DIR, fname), 'w', encoding='utf-8', newline='\n').write(content)
 print('written', sorted(os.listdir(OUT_DIR)))

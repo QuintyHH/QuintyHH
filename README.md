@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack.svg"><img src="assets/stack-light.svg" alt="Stack. Agentic engineering: Claude Code, Codex, Copilot and Cursor harnesses and hooks, MCP, classifiers and routing, agentic RAG, evals, sandboxed execution. Full-stack: TypeScript, React, Next.js, Node.js, React Native, GraphQL, tRPC, PostgreSQL, Spanner, BigQuery. Platform: GCP Cloud Run, AWS, Azure, Vercel, Terraform, Kubernetes, GitHub Actions, Turborepo, Akamai. Quality and observability: Playwright, Cypress, Jest, Snyk, SonarQube, SBOM and provenance, OpenTelemetry, Dash0, Datadog." width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack.svg"><img src="assets/stack-light.svg" alt="Stack. Agentic engineering: Claude Code, Codex, Copilot and Cursor harnesses and hooks, MCP, classifiers and routing, agentic RAG, evals, sandboxed execution. Full-stack: TypeScript, React, Next.js, Node.js, React Native, GraphQL, tRPC, PostgreSQL, distributed databases, data warehouses. Platform: Google Cloud, AWS, Azure, Vercel, Kubernetes, serverless containers, Terraform, GitHub Actions, Turborepo, CDNs and edge caching. Quality and observability: Playwright, Cypress, Jest, security scanning, static analysis, SBOM and provenance, OpenTelemetry, tracing and alerting." width="100%"></picture>
 </p>
 
 <p align="center">
