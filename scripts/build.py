@@ -117,12 +117,15 @@ def stack(t):
     col, gap, x0, lh = 540, 40, 40, 31
     wrap = [textwrap.wrap(body, 48, break_on_hyphens=False) for _, body in STACK]
     row_h = [52 + 36 + max(len(wrap[i]), len(wrap[i + 1])) * lh for i in (0, 2)]
-    h = 40 + row_h[0] + 28 + row_h[1] + 10
+    # the first row starts near the card's top edge; only the rules between the rows remain
+    top = 14
+    h = top + row_h[0] + 28 + row_h[1] + 10
     s = head(w, h, label, t) + '</defs>\n' + card(w, h, t)
     for i, (title, body) in enumerate(STACK):
         x = x0 + (i % 2) * (col + gap)
-        y = 40 + (0 if i < 2 else row_h[0] + 28)
-        s += f'<rect x="{x}" y="{y}" width="{col}" height="1" fill="{t["line"]}"/>\n'
+        y = top + (0 if i < 2 else row_h[0] + 28)
+        if i >= 2:
+            s += f'<rect x="{x}" y="{y}" width="{col}" height="1" fill="{t["line"]}"/>\n'
         s += f'<text x="{x}" y="{y + 44}" font-size="24" font-weight="600" letter-spacing="-.3" fill="{t["ink"]}">{escape(title)}</text>\n'
         s += lines(x, y + 44 + 40, body, 48, 21, lh, t['ink2'])[0]
     return s + '</svg>\n'
