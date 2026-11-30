@@ -4,7 +4,7 @@
 
 <p align="center">
   <em>Code therapist. I listen, I nod, then I delete half of it.</em><br>
-  <em>Known at The Telegraph as PandoRAZ box: ask one question, get forty minutes.</em>
+  <em>Known at The Telegraph as PandoRAZ box: ask one question, get forty minutes of technical babble.</em>
 </p>
 
 <p align="center">
