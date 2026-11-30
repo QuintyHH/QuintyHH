@@ -1,4 +1,4 @@
-"""Generate the profile SVGs in assets/, in the razvan-mocanu-site design system.
+"""Generate the profile SVGs in assets/, in the raz.engineer design system.
 
 usage: python scripts/build.py
 
