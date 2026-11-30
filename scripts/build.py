@@ -141,7 +141,7 @@ def project(t, key, title, meta, body, aside):
 def graph(t, cells):
     w, h = 1200, 120
     css = '.c{animation:tw 3.2s ease-in-out infinite}@keyframes tw{0%,100%{opacity:1}50%{opacity:.6}}\n'
-    s = head(w, h, 'A contribution graph. The squares are public. The work behind them is classified.', t, css) + '</defs>\n' + card(w, h, t)
+    s = head(w, h, 'A contribution graph. The squares are public. The work behind them stays private.', t, css) + '</defs>\n' + card(w, h, t)
     for i, level in enumerate(cells):
         col, row = divmod(i, 5)
         x, y = 40 + col * 16, 22 + row * 16
@@ -149,7 +149,7 @@ def graph(t, cells):
         s += f'<rect x="{x}" y="{y}" width="12" height="12" rx="2.5" fill="{t["levels"][level]}"{anim}/>'
     tx = 40 + (len(cells) // 5) * 16 + 40  # the text starts one gap after the last column
     s += (f'\n<text x="{tx}" y="56" font-size="24" font-weight="600" letter-spacing="-.4" fill="{t["ink"]}">The squares are public.</text>\n'
-          f'<text x="{tx}" y="86" font-size="18" fill="{t["ink2"]}">The work behind them is classified.</text>\n</svg>\n')
+          f'<text x="{tx}" y="86" font-size="18" fill="{t["ink2"]}">The work behind them stays private.</text>\n</svg>\n')
     return s
 
 
