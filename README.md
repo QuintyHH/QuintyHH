@@ -15,7 +15,7 @@ coding tools. It now has opinions. Some of them aren't mine.
 **Lex**: my side project, and what happens when I get a free weekend and no
 supervision. An orchestration platform that routes work to specialist AI agents
 through structured workflows, with a policy engine, cost tracking and full
-observability. Private for now.
+observability.
 
 ### About the graph
 
