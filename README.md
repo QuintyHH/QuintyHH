@@ -1,32 +1,29 @@
-# Razvan
+<p align="center">
+  <img src="assets/banner.svg" alt="Razvan. Principal Software Engineer at The Telegraph. I build AI agents." width="100%">
+</p>
 
-**Principal Software Engineer** at The Telegraph, London. I build AI agents.
+<p align="center">
+  <em>Early 40s. I enjoy pizza, sitcoms and eviscerating lesser mortals with my blistering wit.</em>
+</p>
 
-Early 40s. I enjoy pizza, sitcoms and eviscerating lesser mortals with my blistering wit.
+<p align="center">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white">
+  <img alt="React" src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB">
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white">
+  <img alt="Vercel" src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white">
+  <br>
+  <img alt="Claude" src="https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=claude&logoColor=white">
+  <img alt="OpenAI Codex" src="https://img.shields.io/badge/OpenAI_Codex-000000?style=for-the-badge">
+  <img alt="GitHub Copilot" src="https://img.shields.io/badge/GitHub_Copilot-000000?style=for-the-badge&logo=githubcopilot&logoColor=white">
+  <img alt="MCP" src="https://img.shields.io/badge/MCP-000000?style=for-the-badge&logo=modelcontextprotocol&logoColor=white">
+</p>
 
----
+<p align="center">
+  <img src="assets/iris.svg" alt="Iris. Creator and lead, The Telegraph. The Telegraph's AI teammate: governed, provider-neutral, and at home in desktop, Slack, GitHub, the web and coding tools. It now has opinions. Some of them aren't mine." width="49%">
+  <img src="assets/lex.svg" alt="Lex. Side project. Routes work to specialist AI agents through structured workflows, with a policy engine, cost tracking and full observability. What a free weekend with no supervision gets you." width="49%">
+</p>
 
-### What I'm building
-
-**Iris**: I created it and I lead it. It's The Telegraph's AI teammate: a governed,
-provider-neutral assistant that works across desktop, Slack, GitHub, the web and
-coding tools. It now has opinions. Some of them aren't mine.
-
-**Lex**: my side project, and what happens when I get a free weekend and no
-supervision. An orchestration platform that routes work to specialist AI agents
-through structured workflows, with a policy engine, cost tracking and full
-observability.
-
-### About the graph
-
-It's green. The public repos aren't. Draw your own conclusions.
-
-### Tools of the trade
-
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![Claude](https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=claude&logoColor=white)
-![GitHub Copilot](https://img.shields.io/badge/GitHub_Copilot-000000?style=for-the-badge&logo=githubcopilot&logoColor=white)
-![MCP](https://img.shields.io/badge/MCP-000000?style=for-the-badge&logo=modelcontextprotocol&logoColor=white)
+<p align="center">
+  <img src="assets/graph.svg" alt="It's green. The public repos aren't. Draw your own conclusions." width="100%">
+</p>

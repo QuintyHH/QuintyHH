@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="260" viewBox="0 0 480 260" role="img" aria-label="Iris. Creator and lead, The Telegraph. The Telegraph's AI teammate: governed, provider-neutral, and at home in desktop, Slack, GitHub, the web and coding tools. It now has opinions. Some of them aren't mine.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#120a06"/>
+      <stop offset="1" stop-color="#2b1307"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fcd34d"/>
+      <stop offset=".5" stop-color="#fb923c"/>
+      <stop offset="1" stop-color="#f43f5e"/>
+    </linearGradient>
+    <style>
+      .t{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif}
+      .spin{transform-origin:418px 58px;animation:spin 14s linear infinite}
+      @keyframes spin{to{transform:rotate(360deg)}}
+      .beat{transform-origin:418px 58px;animation:beat 3s ease-in-out infinite}
+      @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+    </style>
+  </defs>
+  <rect x=".75" y=".75" width="478.5" height="258.5" rx="16" fill="url(#bg)" stroke="#fb923c" stroke-opacity=".35" stroke-width="1.5"/>
+
+  <circle cx="418" cy="58" r="28" fill="none" stroke="url(#ink)" stroke-width="2" stroke-dasharray="5 7" class="spin"/>
+  <circle cx="418" cy="58" r="17" fill="url(#ink)" opacity=".9" class="beat"/>
+  <circle cx="418" cy="58" r="7" fill="#120a06"/>
+  <circle cx="421" cy="55" r="2.2" fill="#ffffff" opacity=".85"/>
+
+  <text x="32" y="64" class="t" font-size="38" font-weight="800" fill="url(#ink)">Iris</text>
+  <text x="33" y="92" class="t" font-size="13" font-weight="600" fill="#fb923c" letter-spacing="1.6">CREATOR &amp; LEAD · THE TELEGRAPH</text>
+
+  <g class="t" font-size="17" fill="#d1d5db">
+    <text x="32" y="132">The Telegraph's AI teammate: governed,</text>
+    <text x="32" y="156">provider-neutral, and at home in desktop,</text>
+    <text x="32" y="180">Slack, GitHub, the web and coding tools.</text>
+  </g>
+  <text x="32" y="228" class="t" font-size="15" font-style="italic" fill="#fdba74">It now has opinions. Some of them aren't mine.</text>
+</svg>

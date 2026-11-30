@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="260" viewBox="0 0 480 260" role="img" aria-label="Lex. Side project. Routes work to specialist AI agents through structured workflows, with a policy engine, cost tracking and full observability. What a free weekend with no supervision gets you.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#120a06"/>
+      <stop offset="1" stop-color="#2b1307"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fcd34d"/>
+      <stop offset=".5" stop-color="#fb923c"/>
+      <stop offset="1" stop-color="#f43f5e"/>
+    </linearGradient>
+    <style>
+      .t{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif}
+      .n{fill:#120a06;stroke:url(#ink);stroke-width:2}
+      .p{animation:pulse 2.4s ease-in-out infinite}
+      .d1{animation-delay:-.6s}.d2{animation-delay:-1.2s}.d3{animation-delay:-1.8s}
+      @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+    </style>
+  </defs>
+  <rect x=".75" y=".75" width="478.5" height="258.5" rx="16" fill="url(#bg)" stroke="#fb923c" stroke-opacity=".35" stroke-width="1.5"/>
+
+  <g stroke="#fb923c" stroke-opacity=".45" stroke-width="1.5">
+    <line x1="418" y1="58" x2="388" y2="30"/>
+    <line x1="418" y1="58" x2="450" y2="34"/>
+    <line x1="418" y1="58" x2="452" y2="84"/>
+    <line x1="418" y1="58" x2="384" y2="86"/>
+  </g>
+  <g fill="#fcd34d">
+    <circle r="2.6"><animateMotion dur="1.8s" repeatCount="indefinite" path="M418 58L388 30"/></circle>
+    <circle r="2.6"><animateMotion dur="1.8s" begin="-.45s" repeatCount="indefinite" path="M418 58L450 34"/></circle>
+    <circle r="2.6"><animateMotion dur="1.8s" begin="-.9s" repeatCount="indefinite" path="M418 58L452 84"/></circle>
+    <circle r="2.6"><animateMotion dur="1.8s" begin="-1.35s" repeatCount="indefinite" path="M418 58L384 86"/></circle>
+  </g>
+  <circle cx="418" cy="58" r="12" fill="url(#ink)"/>
+  <circle cx="388" cy="30" r="6" class="n p"/>
+  <circle cx="450" cy="34" r="6" class="n p d1"/>
+  <circle cx="452" cy="84" r="6" class="n p d2"/>
+  <circle cx="384" cy="86" r="6" class="n p d3"/>
+
+  <text x="32" y="64" class="t" font-size="38" font-weight="800" fill="url(#ink)">Lex</text>
+  <text x="33" y="92" class="t" font-size="13" font-weight="600" fill="#fb923c" letter-spacing="1.6">SIDE PROJECT</text>
+
+  <g class="t" font-size="17" fill="#d1d5db">
+    <text x="32" y="132">Routes work to specialist AI agents</text>
+    <text x="32" y="156">through structured workflows, with a</text>
+    <text x="32" y="180">policy engine, cost tracking and full</text>
+    <text x="32" y="204">observability.</text>
+  </g>
+  <text x="32" y="236" class="t" font-size="15" font-style="italic" fill="#fdba74">What a free weekend with no supervision gets you.</text>
+</svg>
