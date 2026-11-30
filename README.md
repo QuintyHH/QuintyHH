@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner.svg"><img src="assets/banner-light.svg" alt="Raz. Principal Software Engineer at The Telegraph. I build AI agents." width="100%"></picture>
+  <a href="https://razvan-mocanu-site.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner.svg"><img src="assets/banner-light.svg" alt="raz. Razvan Mocanu, principal engineer in London. Agentic engineering, with the guardrails built in." width="100%"></picture></a>
 </p>
 
 <p align="center">
@@ -8,16 +8,7 @@
 </p>
 
 <p align="center">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
-  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white">
-  <img alt="React" src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB">
-  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white">
-  <img alt="Vercel" src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white">
-  <br>
-  <img alt="Claude" src="https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=claude&logoColor=white">
-  <img alt="OpenAI Codex" src="https://img.shields.io/badge/OpenAI_Codex-000000?style=for-the-badge">
-  <img alt="GitHub Copilot" src="https://img.shields.io/badge/GitHub_Copilot-000000?style=for-the-badge&logo=githubcopilot&logoColor=white">
-  <img alt="MCP" src="https://img.shields.io/badge/MCP-000000?style=for-the-badge&logo=modelcontextprotocol&logoColor=white">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack.svg"><img src="assets/stack-light.svg" alt="Stack. Agentic engineering: Claude Code, Codex, Copilot and Cursor harnesses and hooks, MCP, classifiers and routing, agentic RAG, evals, sandboxed execution. Full-stack: TypeScript, React, Next.js, Node.js, React Native, GraphQL, tRPC, PostgreSQL, Spanner, BigQuery. Platform: GCP Cloud Run, AWS, Azure, Vercel, Terraform, Kubernetes, GitHub Actions, Turborepo, Akamai. Quality and observability: Playwright, Cypress, Jest, Snyk, SonarQube, SBOM and provenance, OpenTelemetry, Dash0, Datadog." width="100%"></picture>
 </p>
 
 <p align="center">
