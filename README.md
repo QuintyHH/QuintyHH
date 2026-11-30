@@ -13,7 +13,7 @@
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/iris.svg"><img src="assets/iris-light.svg" alt="Iris. Creator and lead, The Telegraph. The Telegraph's AI teammate: governed, provider-neutral, and at home in desktop, Slack, GitHub, the web and coding tools. It now has opinions. Some of them aren't mine." width="49%"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lex.svg"><img src="assets/lex-light.svg" alt="Lex. Side project. Routes work to specialist AI agents through structured workflows, with a policy engine, cost tracking and full observability. What a free weekend with no supervision gets you." width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lex.svg"><img src="assets/lex-light.svg" alt="Lex. Founding engineer. Routes work to specialist AI agents through structured workflows, with a policy engine, cost tracking and full observability. Every agent has a job. Every token has a receipt." width="49%"></picture>
 </p>
 
 <p align="center">
