@@ -17,7 +17,7 @@ text{font-family:Geist, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
 <clipPath id="bandclip"><polygon points="0,0 1200,0 1200,171.4 0,340"/></clipPath>
 </defs>
 <g clip-path="url(#round)">
-<rect width="1200" height="340" fill="#070e1b"/>
+<rect width="1200" height="340" fill="#171716"/>
 <g clip-path="url(#bandclip)">
 <rect width="1200" height="340" fill="#7a3518"/>
 <rect width="1200" height="340" fill="url(#b0)"/>
@@ -27,12 +27,12 @@ text{font-family:Geist, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
 <rect width="1200" height="340" fill="url(#lat)" opacity="0.2"/>
 <g mask="url(#sweep)"><rect width="1200" height="340" fill="url(#lat)" opacity=".75"/></g>
 </g>
-<text id="raz" x="62" y="150" font-size="124" font-weight="700" letter-spacing="-6.8" fill="#e8eef7">raz</text>
+<text id="raz" x="62" y="150" font-size="124" font-weight="700" letter-spacing="-6.8" fill="#ecece9">raz</text>
 <circle cx="259.0" cy="133.3" r="16.7" fill="url(#dot)"/>
-<text x="66" y="206" font-size="27" font-weight="600" letter-spacing="-.4" fill="#e8eef7">Agentic engineering, with the guardrails built in.</text>
-<text x="66" y="242" font-size="20" font-weight="400" fill="#e8eef7">Razvan Mocanu · Principal engineer, London</text>
-<text x="1136" y="284" text-anchor="end" font-size="16" fill="#aab7c9">The Telegraph · Formula 1 · Shell · Pearson · Atos · Ladbrokes Coral</text>
+<text x="66" y="206" font-size="27" font-weight="600" letter-spacing="-.4" fill="#ecece9">Agentic engineering, with the guardrails built in.</text>
+<text x="66" y="242" font-size="20" font-weight="400" fill="#ecece9">Razvan Mocanu · Principal engineer, London</text>
+<text x="1136" y="284" text-anchor="end" font-size="16" fill="#bcbcb6">The Telegraph · Formula 1 · Shell · Pearson · Atos · Ladbrokes Coral</text>
 <text x="1136" y="312" text-anchor="end" font-size="16" font-weight="600" fill="#ff9d6e">raz.engineer</text>
 </g>
-<rect x=".5" y=".5" width="1199" height="339" rx="12" fill="none" stroke="#1f2a3c"/>
+<rect x=".5" y=".5" width="1199" height="339" rx="12" fill="none" stroke="#2f2f2c"/>
 </svg>

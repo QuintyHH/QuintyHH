@@ -19,10 +19,10 @@ THEMES = {
                   line='#e3e8ee', soft='#edf1f6', accent='#c2410c',
                   band=('#ffc35c', '#ff7a3d', '#ff4f81', '#9b6bff', '#ff9a4d'), dots='#0a2540', dots_a=0.2,
                   levels=('#eef2f6', '#ffd9a3', '#ffa94d', '#ff7a3d', '#ff4f81')),
-    'dark': dict(bg='#070e1b', surface='#0e182b', ink='#e8eef7', ink2='#aab7c9', muted='#8b9bb1',
-                 line='#1f2a3c', soft='#182336', accent='#ff9d6e',
+    'dark': dict(bg='#171716', surface='#1d1d1b', ink='#ecece9', ink2='#bcbcb6', muted='#9b9b94',
+                 line='#2f2f2c', soft='#262624', accent='#ff9d6e',
                  band=('#93491a', '#9a3a1e', '#8f2350', '#4d2f9e', '#7a3518'), dots='#fff6ec', dots_a=0.2,
-                 levels=('#16223a', '#5a2a14', '#93491a', '#ff7a3d', '#ff4f81')),
+                 levels=('#272725', '#5a2a14', '#93491a', '#ff7a3d', '#ff4f81')),
 }
 SANS = "Geist, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 

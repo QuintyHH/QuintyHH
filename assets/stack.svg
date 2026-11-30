@@ -6,30 +6,30 @@ text{font-family:Geist, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
 </style>
 <linearGradient id="dot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc35c"/><stop offset=".45" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ff4f81"/></linearGradient>
 </defs>
-<rect x=".5" y=".5" width="1199" height="235" rx="12" fill="#0e182b" stroke="#1f2a3c"/>
-<rect x="40" y="40" width="254" height="1" fill="#1f2a3c"/>
-<text x="40" y="76" font-size="18" font-weight="600" letter-spacing="-.2" fill="#e8eef7">Agentic engineering</text>
-<text x="40" y="106" font-size="15.5" font-weight="400" fill="#aab7c9">Claude Code, Codex, Copilot</text>
-<text x="40" y="130" font-size="15.5" font-weight="400" fill="#aab7c9">and Cursor harnesses and</text>
-<text x="40" y="154" font-size="15.5" font-weight="400" fill="#aab7c9">hooks, MCP, classifiers and</text>
-<text x="40" y="178" font-size="15.5" font-weight="400" fill="#aab7c9">routing, agentic RAG, evals,</text>
-<text x="40" y="202" font-size="15.5" font-weight="400" fill="#aab7c9">sandboxed execution</text>
-<rect x="328" y="40" width="254" height="1" fill="#1f2a3c"/>
-<text x="328" y="76" font-size="18" font-weight="600" letter-spacing="-.2" fill="#e8eef7">Full-stack</text>
-<text x="328" y="106" font-size="15.5" font-weight="400" fill="#aab7c9">TypeScript, React, Next.js,</text>
-<text x="328" y="130" font-size="15.5" font-weight="400" fill="#aab7c9">Node.js, React Native,</text>
-<text x="328" y="154" font-size="15.5" font-weight="400" fill="#aab7c9">GraphQL, tRPC, PostgreSQL,</text>
-<text x="328" y="178" font-size="15.5" font-weight="400" fill="#aab7c9">Spanner, BigQuery</text>
-<rect x="616" y="40" width="254" height="1" fill="#1f2a3c"/>
-<text x="616" y="76" font-size="18" font-weight="600" letter-spacing="-.2" fill="#e8eef7">Platform</text>
-<text x="616" y="106" font-size="15.5" font-weight="400" fill="#aab7c9">GCP Cloud Run, AWS, Azure,</text>
-<text x="616" y="130" font-size="15.5" font-weight="400" fill="#aab7c9">Vercel, Terraform, Kubernetes,</text>
-<text x="616" y="154" font-size="15.5" font-weight="400" fill="#aab7c9">GitHub Actions, Turborepo,</text>
-<text x="616" y="178" font-size="15.5" font-weight="400" fill="#aab7c9">Akamai</text>
-<rect x="904" y="40" width="254" height="1" fill="#1f2a3c"/>
-<text x="904" y="76" font-size="18" font-weight="600" letter-spacing="-.2" fill="#e8eef7">Quality and observability</text>
-<text x="904" y="106" font-size="15.5" font-weight="400" fill="#aab7c9">Playwright, Cypress, Jest,</text>
-<text x="904" y="130" font-size="15.5" font-weight="400" fill="#aab7c9">Snyk, SonarQube, SBOM and</text>
-<text x="904" y="154" font-size="15.5" font-weight="400" fill="#aab7c9">provenance, OpenTelemetry,</text>
-<text x="904" y="178" font-size="15.5" font-weight="400" fill="#aab7c9">Dash0, Datadog</text>
+<rect x=".5" y=".5" width="1199" height="235" rx="12" fill="#1d1d1b" stroke="#2f2f2c"/>
+<rect x="40" y="40" width="254" height="1" fill="#2f2f2c"/>
+<text x="40" y="76" font-size="18" font-weight="600" letter-spacing="-.2" fill="#ecece9">Agentic engineering</text>
+<text x="40" y="106" font-size="15.5" font-weight="400" fill="#bcbcb6">Claude Code, Codex, Copilot</text>
+<text x="40" y="130" font-size="15.5" font-weight="400" fill="#bcbcb6">and Cursor harnesses and</text>
+<text x="40" y="154" font-size="15.5" font-weight="400" fill="#bcbcb6">hooks, MCP, classifiers and</text>
+<text x="40" y="178" font-size="15.5" font-weight="400" fill="#bcbcb6">routing, agentic RAG, evals,</text>
+<text x="40" y="202" font-size="15.5" font-weight="400" fill="#bcbcb6">sandboxed execution</text>
+<rect x="328" y="40" width="254" height="1" fill="#2f2f2c"/>
+<text x="328" y="76" font-size="18" font-weight="600" letter-spacing="-.2" fill="#ecece9">Full-stack</text>
+<text x="328" y="106" font-size="15.5" font-weight="400" fill="#bcbcb6">TypeScript, React, Next.js,</text>
+<text x="328" y="130" font-size="15.5" font-weight="400" fill="#bcbcb6">Node.js, React Native,</text>
+<text x="328" y="154" font-size="15.5" font-weight="400" fill="#bcbcb6">GraphQL, tRPC, PostgreSQL,</text>
+<text x="328" y="178" font-size="15.5" font-weight="400" fill="#bcbcb6">Spanner, BigQuery</text>
+<rect x="616" y="40" width="254" height="1" fill="#2f2f2c"/>
+<text x="616" y="76" font-size="18" font-weight="600" letter-spacing="-.2" fill="#ecece9">Platform</text>
+<text x="616" y="106" font-size="15.5" font-weight="400" fill="#bcbcb6">GCP Cloud Run, AWS, Azure,</text>
+<text x="616" y="130" font-size="15.5" font-weight="400" fill="#bcbcb6">Vercel, Terraform, Kubernetes,</text>
+<text x="616" y="154" font-size="15.5" font-weight="400" fill="#bcbcb6">GitHub Actions, Turborepo,</text>
+<text x="616" y="178" font-size="15.5" font-weight="400" fill="#bcbcb6">Akamai</text>
+<rect x="904" y="40" width="254" height="1" fill="#2f2f2c"/>
+<text x="904" y="76" font-size="18" font-weight="600" letter-spacing="-.2" fill="#ecece9">Quality and observability</text>
+<text x="904" y="106" font-size="15.5" font-weight="400" fill="#bcbcb6">Playwright, Cypress, Jest,</text>
+<text x="904" y="130" font-size="15.5" font-weight="400" fill="#bcbcb6">Snyk, SonarQube, SBOM and</text>
+<text x="904" y="154" font-size="15.5" font-weight="400" fill="#bcbcb6">provenance, OpenTelemetry,</text>
+<text x="904" y="178" font-size="15.5" font-weight="400" fill="#bcbcb6">Dash0, Datadog</text>
 </svg>
