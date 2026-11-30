@@ -16,11 +16,11 @@ DOT_X = 259.0  # centre of the wordmark's full stop, measured from Geist's "raz"
 
 THEMES = {
     'light': dict(bg='#f6f9fc', surface='#ffffff', ink='#0a2540', ink2='#425466', muted='#5e6e85',
-                  line='#e3e8ee', soft='#edf1f6', tile='#eef2f6', accent='#c2410c',
+                  line='#e3e8ee', soft='#edf1f6', accent='#c2410c',
                   band=('#ffc35c', '#ff7a3d', '#ff4f81', '#9b6bff', '#ff9a4d'), dots='#0a2540', dots_a=0.2,
                   levels=('#eef2f6', '#ffd9a3', '#ffa94d', '#ff7a3d', '#ff4f81')),
     'dark': dict(bg='#070e1b', surface='#0e182b', ink='#e8eef7', ink2='#aab7c9', muted='#8b9bb1',
-                 line='#1f2a3c', soft='#182336', tile='#16223a', accent='#ff9d6e',
+                 line='#1f2a3c', soft='#182336', accent='#ff9d6e',
                  band=('#93491a', '#9a3a1e', '#8f2350', '#4d2f9e', '#7a3518'), dots='#fff6ec', dots_a=0.2,
                  levels=('#16223a', '#5a2a14', '#93491a', '#ff7a3d', '#ff4f81')),
 }
@@ -111,21 +111,15 @@ def stack(t):
 
 # ----------------------------------------------------------- project cards
 
-ICONS = {
-    'iris': lambda t: (f'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="{t["ink"]}" stroke-width="1.6" stroke-linejoin="round"/>'
-                       '<circle cx="12" cy="12" r="3.4" fill="url(#dot)"/>'),
-    'lex': lambda t: (f'<g fill="none" stroke="{t["ink"]}" stroke-width="1.6" stroke-linecap="round">'
-                      '<path d="M7 12h10"/><path d="M7 11c4 0 5-6 10-6"/><path d="M7 13c4 0 5 6 10 6"/></g>'
-                      f'<circle cx="5" cy="12" r="2.6" fill="url(#dot)"/>'
-                      f'<circle cx="19" cy="5" r="2" fill="{t["ink"]}"/><circle cx="19" cy="12" r="2" fill="{t["ink"]}"/><circle cx="19" cy="19" r="2" fill="{t["ink"]}"/>'),
-}
+# each project's own avatar, embedded because GitHub shows these SVGs as images
+AVATARS = {key: base64.b64encode(open(os.path.join(HERE, 'avatars', f'{key}.png'), 'rb').read()).decode()
+           for key in ('iris', 'lex')}
 
 
 def project(t, key, title, meta, body, aside):
     w, h = 590, 286
     s = head(w, h, f'{title}. {meta}. {body} {aside}', t) + '</defs>\n' + card(w, h, t)
-    s += f'<rect x="28" y="28" width="44" height="44" rx="8" fill="{t["tile"]}"/>\n'
-    s += f'<g transform="translate(38 38)">{ICONS[key](t)}</g>\n'
+    s += f'<image x="24" y="24" width="52" height="52" href="data:image/png;base64,{AVATARS[key]}"/>\n'
     s += f'<text x="88" y="48" font-size="21" font-weight="600" letter-spacing="-.3" fill="{t["ink"]}">{escape(title)}</text>\n'
     s += f'<text x="88" y="69" font-size="14" fill="{t["muted"]}">{escape(meta)}</text>\n'
     s += f'<rect x="28" y="96" width="{w - 56}" height="1" fill="{t["soft"]}"/>\n'
@@ -164,7 +158,7 @@ PROJECTS = {
     'iris': ('Iris', 'Creator and lead, The Telegraph',
              "The Telegraph's AI teammate: governed, provider-neutral, and at home in desktop, Slack, GitHub, the web and coding tools.",
              "It now has opinions. Some of them aren't mine."),
-    'lex': ('Lex', 'Side project',
+    'lex': ('Lex', 'Founding engineer',
             'Routes work to specialist AI agents through structured workflows, with a policy engine, cost tracking and full observability.',
             'What a free weekend with no supervision gets you.'),
 }
