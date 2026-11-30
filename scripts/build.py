@@ -80,7 +80,7 @@ def banner(t):
           f'<text x="66" y="206" font-size="27" font-weight="600" letter-spacing="-.4" fill="{t["ink"]}">Agentic engineering, with the guardrails built in.</text>\n'
           f'<text x="66" y="242" font-size="20" font-weight="400" fill="{t["ink"]}">Razvan Mocanu · Principal engineer, London</text>\n'
           f'<text x="1136" y="284" text-anchor="end" font-size="16" fill="{t["ink2"]}">The Telegraph · Formula 1 · Shell · Pearson · Atos · Ladbrokes Coral</text>\n'
-          f'<text x="1136" y="312" text-anchor="end" font-size="16" font-weight="600" fill="{t["accent"]}">razvan-mocanu-site.vercel.app</text>\n'
+          f'<text x="1136" y="312" text-anchor="end" font-size="16" font-weight="600" fill="{t["accent"]}">raz.engineer</text>\n'
           '</g>\n'
           f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12" fill="none" stroke="{t["line"]}"/>\n</svg>\n')
     return s
