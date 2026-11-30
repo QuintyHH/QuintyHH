@@ -141,19 +141,23 @@ def project(t, key, title, meta, body, aside):
 def graph(t, cells):
     w, h = 1200, 120
     css = '.c{animation:tw 3.2s ease-in-out infinite}@keyframes tw{0%,100%{opacity:1}50%{opacity:.6}}\n'
-    s = head(w, h, 'A contribution graph. The graph is a snitch. Everything else is classified.', t, css) + '</defs>\n' + card(w, h, t)
+    s = head(w, h, 'A contribution graph. The squares are public. The work behind them is classified.', t, css) + '</defs>\n' + card(w, h, t)
     for i, level in enumerate(cells):
         col, row = divmod(i, 5)
         x, y = 40 + col * 16, 22 + row * 16
         anim = f' class="c" style="animation-delay:-{(i * 0.07) % 3.2:.2f}s"' if level else ''
         s += f'<rect x="{x}" y="{y}" width="12" height="12" rx="2.5" fill="{t["levels"][level]}"{anim}/>'
-    s += (f'\n<text x="400" y="56" font-size="24" font-weight="600" letter-spacing="-.4" fill="{t["ink"]}">The graph is a snitch.</text>\n'
-          f'<text x="400" y="86" font-size="18" fill="{t["ink2"]}">Everything else is classified.</text>\n</svg>\n')
+    tx = 40 + (len(cells) // 5) * 16 + 40  # the text starts one gap after the last column
+    s += (f'\n<text x="{tx}" y="56" font-size="24" font-weight="600" letter-spacing="-.4" fill="{t["ink"]}">The squares are public.</text>\n'
+          f'<text x="{tx}" y="86" font-size="18" fill="{t["ink2"]}">The work behind them is classified.</text>\n</svg>\n')
     return s
 
 
-# the graph strip: 20 weeks of 5 days, column by column, each a level from 0 (empty) to 4
-GRAPH = '0332434240343444232244032402412232344333224021022344430102322401422431143002404433324333244223411433'
+# the graph strip: 49 weeks of 5 days, column by column, each a level from 0 (empty) to 4
+GRAPH = ('0332434240343444232244032402412232344333224021022344430102322401422431'
+         '1430024044333243332442234114332302002024031442440234124400422443444330'
+         '4423033224130243043322130403322224333310440344012303424242223403432242'
+         '42333343433042203234444204434324023')
 cells = [int(level) for level in GRAPH]
 
 PROJECTS = {

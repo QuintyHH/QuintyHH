@@ -17,5 +17,5 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/graph.svg"><img src="assets/graph-light.svg" alt="The graph is a snitch. Everything else is classified." width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/graph.svg"><img src="assets/graph-light.svg" alt="The squares are public. The work behind them is classified." width="100%"></picture>
 </p>
