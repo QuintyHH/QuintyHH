@@ -10,7 +10,7 @@ Early 40s. I enjoy pizza, sitcoms and eviscerating lesser mortals with my bliste
 
 **Iris**: I created it and I lead it. It's The Telegraph's AI teammate: a governed,
 provider-neutral assistant that works across desktop, Slack, GitHub, the web and
-coding tools. It now has opinions. Some of them are even mine.
+coding tools. It now has opinions. Some of them aren't mine.
 
 **Lex**: my side project, and what happens when I get a free weekend and no
 supervision. An orchestration platform that routes work to specialist AI agents
