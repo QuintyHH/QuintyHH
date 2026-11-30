@@ -160,7 +160,7 @@ PROJECTS = {
              "It now has opinions. Some of them aren't mine."),
     'lex': ('Lex', 'Founding engineer',
             'Routes work to specialist AI agents through structured workflows, with a policy engine, cost tracking and full observability.',
-            'What a free weekend with no supervision gets you.'),
+            'Every agent has a job. Every token has a receipt.'),
 }
 
 for name, t in THEMES.items():
