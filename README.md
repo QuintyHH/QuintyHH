@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <em>Early 40s. I enjoy pizza, sitcoms and eviscerating lesser mortals with my blistering wit.</em>
+  <em>Code therapist. I listen, I nod, then I delete half of it.</em>
 </p>
 
 <p align="center">
