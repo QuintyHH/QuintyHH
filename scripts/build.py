@@ -15,10 +15,10 @@ FONT = base64.b64encode(open(os.path.join(HERE, 'fonts', 'geist-latin-wght-norma
 DOT_X = 259.0  # centre of the wordmark's full stop, measured from Geist's "raz" at 124px
 
 THEMES = {
-    'light': dict(bg='#f6f9fc', surface='#ffffff', ink='#0a2540', ink2='#425466', muted='#5e6e85',
-                  line='#e3e8ee', soft='#edf1f6', accent='#c2410c',
-                  band=('#ffc35c', '#ff7a3d', '#ff4f81', '#9b6bff', '#ff9a4d'), dots='#0a2540', dots_a=0.2,
-                  levels=('#eef2f6', '#ffd9a3', '#ffa94d', '#ff7a3d', '#ff4f81')),
+    'light': dict(bg='#f7f7f5', surface='#ffffff', ink='#22221f', ink2='#4a4a45', muted='#65655f',
+                  line='#e6e6e2', soft='#efeeea', accent='#c2410c',
+                  band=('#ffc35c', '#ff7a3d', '#ff4f81', '#9b6bff', '#ff9a4d'), dots='#22221f', dots_a=0.2,
+                  levels=('#efeeea', '#ffd9a3', '#ffa94d', '#ff7a3d', '#ff4f81')),
     'dark': dict(bg='#171716', surface='#1d1d1b', ink='#ecece9', ink2='#bcbcb6', muted='#9b9b94',
                  line='#2f2f2c', soft='#262624', accent='#ff9d6e',
                  band=('#93491a', '#9a3a1e', '#8f2350', '#4d2f9e', '#7a3518'), dots='#fff6ec', dots_a=0.2,
