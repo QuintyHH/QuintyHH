@@ -59,6 +59,9 @@ def lines(x, y, text, width, size, lh, fill, weight=400):
 
 # ---------------------------------------------------------------- banner
 
+HEAD_X = 734  # the headline block's left edge, so its longest line ends at x 1136
+
+
 def banner(t):
     w, h = 1200, 420
     mark_h = 1.4 * 124
@@ -67,7 +70,7 @@ def banner(t):
     band_pts = f'0,0 1200,0 1200,{h - 168.6} 0,{h}'  # bottom edge at the site's 8 degree slant
     css = ('.shine{animation:shine 7s cubic-bezier(.45,0,.2,1) infinite}'
            '@keyframes shine{from{transform:translateX(-700px)}to{transform:translateX(1500px)}}\n')
-    s = head(w, h, "raz. Razvan Mocanu, principal engineer in London, 20+ years on the web. Agentic engineering, from ideation to production.", t, css)
+    s = head(w, h, "raz. Razvan Mocanu, principal engineer in London, 20+ years on the web. Agentic engineering, from the first sketch right into production.", t, css)
     blobs = [(0.14, 0.42, 0.57, 0.82, a), (0.42, 0.28, 0.63, 0.9, b), (0.70, 0.46, 0.6, 0.82, c), (0.92, 0.22, 0.51, 0.75, d)]
     for i, (cx, cy, rx, ry, col) in enumerate(blobs):
         s += (f'<radialGradient id="b{i}" gradientUnits="userSpaceOnUse" cx="{cx * w}" cy="{cy * h}" r="{rx * w}" '
@@ -89,8 +92,12 @@ def banner(t):
           + sweep(62, 150 - 0.27 * 124 - mark_h / 2, mark_h, t["ink"]) +
           f'<text id="raz" x="{62 + shift:.1f}" y="150" font-size="124" font-weight="700" letter-spacing="-6.8" fill="{t["ink"]}">raz</text>\n'
           f'<circle cx="{DOT_X + shift - 16.7 + DOT_R:.1f}" cy="{150 - DOT_R:.1f}" r="{DOT_R:.1f}" fill="{t["ink"]}"/>\n'  # the gradient dot would vanish into the band
-          f'<text x="66" y="242" font-size="34" font-weight="600" letter-spacing="-.6" fill="{t["ink"]}">Agentic engineering, from ideation to production.</text>\n'
-          f'<text x="66" y="286" font-size="25" font-weight="400" fill="{t["ink"]}">Razvan Mocanu · Principal engineer, London</text>\n'
+          # the name under the mark; the headline as a three-line block on the right, its last
+          # row on the name's baseline and clear of the band's rising edge
+          f'<text x="66" y="236" font-size="30" font-weight="600" letter-spacing="-.6" fill="{t["ink"]}">Razvan Mocanu</text>\n'
+          f'<text x="66" y="272" font-size="24" font-weight="400" fill="{t["ink"]}">Principal engineer, London</text>\n'
+          + ''.join(f'<text x="{HEAD_X}" y="{y}" font-size="44" font-weight="650" letter-spacing="-1.98" fill="{t["ink"]}">{line}</text>\n'
+                    for y, line in ((142, 'Agentic engineering,'), (189, 'from the first sketch'), (236, 'right into production.'))) +
           f'<text x="1136" y="{h - 36}" text-anchor="end" font-size="24" font-weight="600" fill="{t["accent"]}">https://raz.engineer</text>\n'
           '</g>\n'
           f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12" fill="none" stroke="{t["line"]}"/>\n</svg>\n')
