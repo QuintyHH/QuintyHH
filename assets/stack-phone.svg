@@ -6,7 +6,7 @@ text{font-family:Geist, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
 svg{--c0:#d1d9e0;--c1:#22221f;--c2:#4a4a45;--c3:#e5e9ee}@media (prefers-color-scheme:dark){svg{--c0:#3d444d;--c1:#ecece9;--c2:#bcbcb6;--c3:#262c34}}
 </style>
 </defs>
-<rect x="0.5" y="0.5" width="599" height="919" rx="12" fill="none" style="stroke:var(--c0)"/>
+<rect x="0.5" y="0.5" width="599" height="919" rx="11" fill="none" style="stroke:var(--c0)"/>
 <text x="32" y="64" font-size="30" font-weight="600" letter-spacing="-.4" style="fill:var(--c1)">Agentic engineering</text>
 <text x="32" y="110" font-size="25" font-weight="400" style="fill:var(--c2)">Claude Code, Codex, Copilot and Cursor</text>
 <text x="32" y="146" font-size="25" font-weight="400" style="fill:var(--c2)">harnesses and hooks, MCP, classifiers and</text>

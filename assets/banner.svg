@@ -12,7 +12,7 @@ text{font-family:Geist, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
 <pattern id="lat" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><circle cx="12" cy="12" r="1.25" fill="#fff6ec"/></pattern>
 <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <mask id="sweep"><rect class="shine" x="0" y="-100" width="420" height="560" fill="url(#beam)" transform="rotate(12)"/></mask>
-<clipPath id="round"><rect width="1200" height="420" rx="12"/></clipPath>
+<clipPath id="round"><rect width="1200" height="420" rx="8.5"/></clipPath>
 <clipPath id="bandclip"><polygon points="0,0 1200,0 1200,251.4 0,420"/></clipPath>
 </defs>
 <g clip-path="url(#round)">
@@ -38,5 +38,5 @@ M97 52C76 57 60 71 55 91C67 75 81 66 99 61C102 60 104 57 105 54Z"/><path d="M47 
 <text x="734" y="208" font-size="44" font-weight="650" letter-spacing="-1.98" fill="#ecece9">right into production.</text>
 <text x="1136" y="384" text-anchor="end" font-size="24" font-weight="600" fill="#ff9d6e">https://raz.engineer</text>
 </g>
-<rect x=".5" y=".5" width="1199" height="419" rx="12" fill="none" stroke="#3d444d"/>
+<rect x=".5" y=".5" width="1199" height="419" rx="8.5" fill="none" stroke="#3d444d"/>
 </svg>

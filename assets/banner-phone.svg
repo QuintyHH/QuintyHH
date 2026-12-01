@@ -13,7 +13,7 @@ svg{--c0:#ffc35c;--c1:#ff7a3d;--c2:#ff4f81;--c3:#9b6bff;--c4:#22221f;--c5:#ff9a4
 <pattern id="lat" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><circle cx="12" cy="12" r="1.25" style="fill:var(--c4)"/></pattern>
 <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <mask id="sweep"><rect class="shine" x="0" y="-100" width="420" height="780" fill="url(#beam)" transform="rotate(12)"/></mask>
-<clipPath id="round"><rect width="600" height="640" rx="12"/></clipPath>
+<clipPath id="round"><rect width="600" height="640" rx="11"/></clipPath>
 <clipPath id="bandclip"><polygon points="0,0 600,0 600,495.7 0,580"/></clipPath>
 </defs>
 <g clip-path="url(#round)">
@@ -39,5 +39,5 @@ M97 52C76 57 60 71 55 91C67 75 81 66 99 61C102 60 104 57 105 54Z"/><path d="M47 
 <text x="36" y="462" font-size="57" font-weight="650" letter-spacing="-2.56" style="fill:var(--c6)">right into production.</text>
 <text x="564" y="606" text-anchor="end" font-size="26" font-weight="600" style="fill:var(--c7)">https://raz.engineer</text>
 </g>
-<rect x=".5" y=".5" width="599" height="639" rx="12" fill="none" style="stroke:var(--c8)"/>
+<rect x=".5" y=".5" width="599" height="639" rx="11" fill="none" style="stroke:var(--c8)"/>
 </svg>

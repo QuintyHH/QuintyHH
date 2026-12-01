@@ -5,7 +5,7 @@
 text{font-family:Geist, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-feature-settings:"tnum" 0}
 </style>
 </defs>
-<rect x="0.5" y="0.5" width="589" height="333" rx="12" fill="none" stroke="#3d444d"/>
+<rect x="0.5" y="0.5" width="589" height="333" rx="8.5" fill="none" stroke="#3d444d"/>
 <text x="28" y="54" font-size="28" font-weight="600" letter-spacing="-.4" fill="#ecece9">Iris</text>
 <text x="28" y="83" font-size="19" fill="#9b9b94">Creator and lead, The Telegraph</text>
 <rect x="28" y="114" width="534" height="1" fill="#262c34"/>
@@ -14,7 +14,7 @@ text{font-family:Geist, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
 <text x="28" y="218" font-size="21" font-weight="400" fill="#bcbcb6">GitHub, the web and coding tools.</text>
 <rect x="28" y="258" width="534" height="1" fill="#262c34"/>
 <text x="28" y="300" font-size="20" font-weight="500" fill="#ecece9">It now has opinions. Some of them aren&#x27;t mine.</text>
-<rect x="610.5" y="0.5" width="589" height="333" rx="12" fill="none" stroke="#3d444d"/>
+<rect x="610.5" y="0.5" width="589" height="333" rx="8.5" fill="none" stroke="#3d444d"/>
 <text x="638" y="54" font-size="28" font-weight="600" letter-spacing="-.4" fill="#ecece9">Lex</text>
 <text x="638" y="83" font-size="19" fill="#9b9b94">Founding engineer</text>
 <rect x="638" y="114" width="534" height="1" fill="#262c34"/>

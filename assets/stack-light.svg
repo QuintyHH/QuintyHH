@@ -5,7 +5,7 @@
 text{font-family:Geist, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-feature-settings:"tnum" 0}
 </style>
 </defs>
-<rect x="0.5" y="0.5" width="1199" height="403" rx="12" fill="none" stroke="#d1d9e0"/>
+<rect x="0.5" y="0.5" width="1199" height="403" rx="8.5" fill="none" stroke="#d1d9e0"/>
 <text x="40" y="58" font-size="24" font-weight="600" letter-spacing="-.3" fill="#22221f">Agentic engineering</text>
 <text x="40" y="98" font-size="21" font-weight="400" fill="#4a4a45">Claude Code, Codex, Copilot and Cursor harnesses</text>
 <text x="40" y="129" font-size="21" font-weight="400" fill="#4a4a45">and hooks, MCP, classifiers and routing, agentic</text>

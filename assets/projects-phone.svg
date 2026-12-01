@@ -6,7 +6,7 @@ text{font-family:Geist, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
 svg{--c0:#d1d9e0;--c1:#22221f;--c2:#65655f;--c3:#e5e9ee;--c4:#4a4a45}@media (prefers-color-scheme:dark){svg{--c0:#3d444d;--c1:#ecece9;--c2:#9b9b94;--c3:#262c34;--c4:#bcbcb6}}
 </style>
 </defs>
-<rect x="0.5" y="0.5" width="599" height="380" rx="12" fill="none" style="stroke:var(--c0)"/>
+<rect x="0.5" y="0.5" width="599" height="380" rx="11" fill="none" style="stroke:var(--c0)"/>
 <text x="32" y="64" font-size="34" font-weight="600" letter-spacing="-.4" style="fill:var(--c1)">Iris</text>
 <text x="32" y="102" font-size="24" style="fill:var(--c2)">Creator and lead, The Telegraph</text>
 <rect x="32" y="136" width="536" height="1" style="fill:var(--c3)"/>
@@ -15,7 +15,7 @@ svg{--c0:#d1d9e0;--c1:#22221f;--c2:#65655f;--c3:#e5e9ee;--c4:#4a4a45}@media (pre
 <text x="32" y="258" font-size="25" font-weight="400" style="fill:var(--c4)">Slack, GitHub, the web and coding tools.</text>
 <rect x="32" y="298" width="536" height="1" style="fill:var(--c3)"/>
 <text x="32" y="343" font-size="22" font-weight="500" style="fill:var(--c1)">It now has opinions. Some of them aren&#x27;t mine.</text>
-<rect x="0.5" y="401.5" width="599" height="380" rx="12" fill="none" style="stroke:var(--c0)"/>
+<rect x="0.5" y="401.5" width="599" height="380" rx="11" fill="none" style="stroke:var(--c0)"/>
 <text x="32" y="465" font-size="34" font-weight="600" letter-spacing="-.4" style="fill:var(--c1)">Lex</text>
 <text x="32" y="503" font-size="24" style="fill:var(--c2)">Founding engineer</text>
 <rect x="32" y="537" width="536" height="1" style="fill:var(--c3)"/>

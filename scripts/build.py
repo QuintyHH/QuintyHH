@@ -44,8 +44,13 @@ def head(w, h, label, t, extra_css=''):
             f'text{{font-family:{SANS};font-feature-settings:"tnum" 0}}\n{extra_css}</style>\n')
 
 
-def card(w, h, t, x=0, y=0):
-    return f'<rect x="{x + .5}" y="{y + .5}" width="{w - 1}" height="{h - 1}" rx="12" fill="none" stroke="{t["border"]}"/>\n'
+# GitHub rounds its own boxes at 6px. A desktop image shows at about 847px of its 1200 units and a
+# phone image at 308 to 400px of its 600, so these radii land near 6px on screen
+RX_DESKTOP, RX_PHONE = 8.5, 11
+
+
+def card(w, h, t, x=0, y=0, rx=RX_DESKTOP):
+    return f'<rect x="{x + .5}" y="{y + .5}" width="{w - 1}" height="{h - 1}" rx="{rx}" fill="none" stroke="{t["border"]}"/>\n'
 
 
 def rule(x, y, w, t):
@@ -79,14 +84,15 @@ BANNERS = {
     # the headline as a block on the right, the top of its first row level with the top of
     # "raz" and its longest line ending at x 1136, clear of the band's rising edge
     'desktop': dict(w=1200, h=420, word=(62, 150, 124), name=(66, 236, 30), role=(272, 24),
-                    headline=(734, 114, 44, 47), band=(420, 251.4), url=(1136, 384, 24)),
+                    headline=(734, 114, 44, 47), band=(420, 251.4), url=(1136, 384, 24), rx=RX_DESKTOP),
     # one column: the wordmark, the name, then the headline across the full width
     'phone': dict(w=600, h=640, word=(36, 150, 96), name=(38, 214, 32), role=(252, 26),
-                  headline=(36, 340, 57, 61), band=(580, 495.7), url=(564, 606, 26)),
+                  headline=(36, 340, 57, 61), band=(580, 495.7), url=(564, 606, 26), rx=RX_PHONE),
 }
 
 
-def banner(t, w, h, word, name, role, headline, band, url):
+def banner(t, w, h, word, name, role, headline, band, url, rx):
+    corner = rx  # the gradient loop below reuses the name rx
     wx, base, size = word
     k = size / 124
     mark_h = 1.4 * size
@@ -106,7 +112,7 @@ def banner(t, w, h, word, name, role, headline, band, url):
           '<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
           '<stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>\n'
           f'<mask id="sweep"><rect class="shine" x="0" y="-100" width="420" height="{h + 140}" fill="url(#beam)" transform="rotate(12)"/></mask>\n'
-          f'<clipPath id="round"><rect width="{w}" height="{h}" rx="12"/></clipPath>\n'
+          f'<clipPath id="round"><rect width="{w}" height="{h}" rx="{corner}"/></clipPath>\n'
           f'<clipPath id="bandclip"><polygon points="{band_pts}"/></clipPath>\n</defs>\n'
           # no page colour under the band: GitHub's own background shows in the corner
           f'<g clip-path="url(#round)">\n<g clip-path="url(#bandclip)">\n<rect width="{w}" height="{h}" fill="{fill}"/>\n')
@@ -125,7 +131,7 @@ def banner(t, w, h, word, name, role, headline, band, url):
                     for i, line in enumerate(HEAD)) +
           f'<text x="{url[0]}" y="{url[1]}" text-anchor="end" font-size="{url[2]}" font-weight="600" fill="{t["accent"]}">https://raz.engineer</text>\n'
           '</g>\n'
-          f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12" fill="none" stroke="{t["border"]}"/>\n</svg>\n')
+          f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="{corner}" fill="none" stroke="{t["border"]}"/>\n</svg>\n')
     return s
 
 
@@ -178,7 +184,7 @@ def stack_phone(t):
         s += text
         y += 46 + (n - 1) * lh + 8 + rule_gap  # 8: the last line's descenders
     h = y - rule_gap + pad
-    return head(w, h, STACK_LABEL, t) + '</defs>\n' + card(w, h, t) + s + '</svg>\n'
+    return head(w, h, STACK_LABEL, t) + '</defs>\n' + card(w, h, t, rx=RX_PHONE) + s + '</svg>\n'
 
 
 # ----------------------------------------------------------- project cards
@@ -196,8 +202,8 @@ PROJECTS_LABEL = ' '.join(f'{a}. {b}. {c} {d}' for a, b, c, d in PROJECTS)
 # the sizes of one card: padding, title size and baseline, role size and baseline, the first
 # rule, body size, first baseline, line pitch and wrap, then the closing line's size, pitch and wrap
 CARD = {
-    'desktop': dict(w=590, pad=28, title=(28, 54), meta=(19, 83), rule1=114, body=(21, 154, 32, 48), aside=(20, 30, 60)),
-    'phone': dict(w=600, pad=32, title=(34, 64), meta=(24, 102), rule1=136, body=(25, 186, 36, 47), aside=(22, 30, 52)),
+    'desktop': dict(w=590, rx=RX_DESKTOP, pad=28, title=(28, 54), meta=(19, 83), rule1=114, body=(21, 154, 32, 48), aside=(20, 30, 60)),
+    'phone': dict(w=600, rx=RX_PHONE, pad=32, title=(34, 64), meta=(24, 102), rule1=136, body=(25, 186, 36, 47), aside=(22, 30, 52)),
 }
 
 
@@ -210,7 +216,7 @@ def project(t, c, x, y, title, meta, body, aside, n_body, n_aside):
     rule2 = by + (n_body - 1) * blh + 32 + 8
     a_y = rule2 + 12 + a_size * 1.5
     h = round(a_y + (n_aside - 1) * a_lh + pad + 6)
-    s = card(w, h, t, x, y)
+    s = card(w, h, t, x, y, c['rx'])
     s += f'<text x="{x + pad}" y="{y + c["title"][1]}" font-size="{c["title"][0]}" font-weight="600" letter-spacing="-.4" fill="{t["ink"]}">{escape(title)}</text>\n'
     s += f'<text x="{x + pad}" y="{y + c["meta"][1]}" font-size="{c["meta"][0]}" fill="{t["muted"]}">{escape(meta)}</text>\n'
     s += rule(x + pad, y + c['rule1'], w - 2 * pad, t)
@@ -274,7 +280,7 @@ def graph_phone(t, cells):
     x0 = (w - (cols * pitch - (pitch - size))) / 2
     grid_bottom = 32 + 5 * pitch - (pitch - size)
     h = grid_bottom + 34 + 30 + 42 + 32
-    s = head(w, h, GRAPH_LABEL, t, GRAPH_CSS) + '</defs>\n' + card(w, h, t) + squares(t, cells[:cols * 5], x0, 32, size, pitch)
+    s = head(w, h, GRAPH_LABEL, t, GRAPH_CSS) + '</defs>\n' + card(w, h, t, rx=RX_PHONE) + squares(t, cells[:cols * 5], x0, 32, size, pitch)
     s += (f'\n<text x="{x0}" y="{grid_bottom + 34 + 30}" font-size="32" font-weight="600" letter-spacing="-.5" fill="{t["ink"]}">The squares are public.</text>\n'
           f'<text x="{x0}" y="{grid_bottom + 34 + 30 + 42}" font-size="25" fill="{t["ink2"]}">The work behind them stays private.</text>\n</svg>\n')
     return s
