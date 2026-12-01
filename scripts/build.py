@@ -288,18 +288,62 @@ GRAPH = ('0332434240343444232244032402412232344333224021022344430102322401422431
          '42333343433042203234444204434324023')
 cells = [int(level) for level in GRAPH[:40 * 5]]
 
+HEX = re.compile(r'#[0-9a-f]{6}')
+COLOUR_ATTR = re.compile(r' (fill|stroke|stop-color|color)="var\((--c\d+)\)"')
+
+
+def both_themes(light, dark):
+    """One SVG that draws in the light colours, and in the dark ones where the device prefers
+    dark. GitHub's page script rewrites any <picture> source that names a colour scheme to follow
+    the GitHub theme setting, which drops a width condition beside it, so the phone images are
+    picked by width alone and choose their colours themselves. The two drafts differ only in
+    their colours, so each colour that differs becomes a custom property."""
+    lp, dp = HEX.split(light), HEX.split(dark)
+    assert lp == dp, 'the light and dark drafts differ in more than colour'
+    pairs, out = {}, [lp[0]]
+    for lc, dc, rest in zip(HEX.findall(light), HEX.findall(dark), lp[1:]):
+        if lc == dc:
+            out.append(lc)
+        else:
+            out.append(f'var({pairs.setdefault((lc, dc), f"--c{len(pairs)}")})')
+        out.append(rest)
+    s = ''.join(out)
+
+    # presentation attributes cannot hold var(), so those move into a style attribute
+    def restyle(tag):
+        tag = tag.group(0)
+        props = [f'{p}:var({v})' for p, v in COLOUR_ATTR.findall(tag)]
+        if not props:
+            return tag
+        tag = COLOUR_ATTR.sub('', tag)
+        if ' style="' in tag:
+            return tag.replace(' style="', f' style="{";".join(props)};', 1)
+        end = -2 if tag.endswith('/>') else -1
+        return f'{tag[:end]} style="{";".join(props)}"{tag[end:]}'
+    s = re.sub(r'<[a-zA-Z][^>]*>', restyle, s)
+    light_vars = ';'.join(f'{v}:{lc}' for (lc, _), v in pairs.items())
+    dark_vars = ';'.join(f'{v}:{dc}' for (_, dc), v in pairs.items())
+    return s.replace('</style>', f'svg{{{light_vars}}}@media (prefers-color-scheme:dark){{svg{{{dark_vars}}}}}\n</style>', 1)
+
+
+PHONE = {
+    'banner-phone.svg': lambda t: banner(t, **BANNERS['phone']),
+    'stack-phone.svg': stack_phone,
+    'projects-phone.svg': projects_phone,
+    'graph-phone.svg': lambda t: graph_phone(t, cells),
+}
+
+files = {}
 for name, t in THEMES.items():
     suffix = '' if name == 'dark' else '-light'
-    files = {
+    files |= {
         f'banner{suffix}.svg': banner(t, **BANNERS['desktop']),
-        f'banner-phone{suffix}.svg': banner(t, **BANNERS['phone']),
         f'stack{suffix}.svg': stack(t),
-        f'stack-phone{suffix}.svg': stack_phone(t),
         f'projects{suffix}.svg': projects(t),
-        f'projects-phone{suffix}.svg': projects_phone(t),
         f'graph{suffix}.svg': graph(t, cells),
-        f'graph-phone{suffix}.svg': graph_phone(t, cells),
     }
-    for fname, content in files.items():
-        io.open(os.path.join(OUT_DIR, fname), 'w', encoding='utf-8', newline='\n').write(content)
-print('written', sorted(os.listdir(OUT_DIR)))
+for fname, draw in PHONE.items():
+    files[fname] = both_themes(draw(THEMES['light']), draw(THEMES['dark']))
+for fname, content in files.items():
+    io.open(os.path.join(OUT_DIR, fname), 'w', encoding='utf-8', newline='\n').write(content)
+print('written', sorted(files))
