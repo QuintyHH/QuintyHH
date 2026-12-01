@@ -92,7 +92,7 @@ def banner(t):
           f'<text x="66" y="242" font-size="34" font-weight="600" letter-spacing="-.6" fill="{t["ink"]}">Agentic engineering, from ideation to production.</text>\n'
           f'<text x="66" y="286" font-size="25" font-weight="400" fill="{t["ink"]}">Razvan Mocanu · Principal engineer, London</text>\n'
           f'<text x="1136" y="{h - 52}" text-anchor="end" font-size="20" fill="{t["ink2"]}">The Telegraph · Formula 1 · Shell · Pearson · Atos · Ladbrokes Coral</text>\n'
-          f'<text x="1136" y="{h - 22}" text-anchor="end" font-size="20" font-weight="600" fill="{t["accent"]}">raz.engineer</text>\n'
+          f'<text x="1136" y="{h - 22}" text-anchor="end" font-size="20" font-weight="600" fill="{t["accent"]}">https://raz.engineer</text>\n'
           '</g>\n'
           f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12" fill="none" stroke="{t["line"]}"/>\n</svg>\n')
     return s
