@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <em>Code therapist. I listen, I nod, then I delete half of it.</em><br>
+  <b>Code therapist</b> &middot; Veni, vidi, delety.<br>
   <em>Known at The Telegraph as PandoRAZ box: ask one question, get forty minutes of technical babble.</em>
 </p>
 
