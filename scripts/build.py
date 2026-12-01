@@ -2,9 +2,11 @@
 
 usage: python scripts/build.py
 
-Writes a light and a dark version of the banner, stack, Iris, Lex and graph
-images. Geist is embedded in each SVG, because GitHub shows them as images and
-images cannot load web fonts.
+Writes a light and a dark version of the banner, stack, projects and graph
+images, each at desktop width and as a one-column phone version that the README
+picks with a <picture> source for screens up to 640px wide. Geist is embedded in
+each SVG, because GitHub shows them as images and images cannot load web fonts.
+The boxes have no fill, so GitHub's own background shows through them.
 """
 import base64, io, os, re, textwrap
 from html import escape
@@ -12,7 +14,7 @@ from html import escape
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(HERE, '..', 'assets')
 FONT = base64.b64encode(open(os.path.join(HERE, 'fonts', 'geist-latin-wght-normal.woff2'), 'rb').read()).decode()
-DOT_X = 259.0  # centre of the wordmark's full stop, measured from Geist's "raz" at 124px
+DOT_X = 259.0  # centre of the wordmark's full stop, measured from Geist's "raz" at 124px set at x 62
 DOT_R = 16.7 * 0.82  # the full stop drawn a touch smaller than the site's, as the ink dot reads heavier here
 # the front-sweep mark, kept exactly as drawn in scripts/front-sweep.svg
 SWEEP = ''.join(re.findall(r'<path[^>]*/>', open(os.path.join(HERE, 'front-sweep.svg'), encoding='utf-8').read(), re.S))
@@ -23,15 +25,14 @@ def sweep(x, top, height, ink):
     return (f'<g transform="translate({x:.1f} {top:.1f}) scale({height / 228:.4f}) translate(-14 -14)" '
             f'fill="{ink}" color="{ink}">{SWEEP}</g>\n')
 
+# border and rule are tuned to GitHub's own light and dark page, which shows through the boxes
 THEMES = {
-    'light': dict(bg='#f7f7f5', surface='#ffffff', ink='#22221f', ink2='#4a4a45', muted='#65655f',
-                  line='#e6e6e2', soft='#efeeea', accent='#c2410c',
+    'light': dict(ink='#22221f', ink2='#4a4a45', muted='#65655f', border='#d1d9e0', rule='#e5e9ee', accent='#c2410c',
                   band=('#ffc35c', '#ff7a3d', '#ff4f81', '#9b6bff', '#ff9a4d'), dots='#22221f', dots_a=0.2,
-                  levels=('#efeeea', '#ffd9a3', '#ffa94d', '#ff7a3d', '#ff4f81')),
-    'dark': dict(bg='#171716', surface='#1d1d1b', ink='#ecece9', ink2='#bcbcb6', muted='#9b9b94',
-                 line='#2f2f2c', soft='#262624', accent='#ff9d6e',
+                  levels=('#eff2f5', '#ffd9a3', '#ffa94d', '#ff7a3d', '#ff4f81')),
+    'dark': dict(ink='#ecece9', ink2='#bcbcb6', muted='#9b9b94', border='#3d444d', rule='#262c34', accent='#ff9d6e',
                  band=('#93491a', '#9a3a1e', '#8f2350', '#4d2f9e', '#7a3518'), dots='#fff6ec', dots_a=0.2,
-                 levels=('#272725', '#5a2a14', '#93491a', '#ff7a3d', '#ff4f81')),
+                 levels=('#1f242c', '#5a2a14', '#93491a', '#ff7a3d', '#ff4f81')),
 }
 SANS = "Geist, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 
@@ -40,14 +41,15 @@ def head(w, h, label, t, extra_css=''):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
             f'role="img" aria-label="{escape(label)}">\n<defs>\n<style>\n'
             f"@font-face{{font-family:Geist;font-weight:100 900;src:url(data:font/woff2;base64,{FONT}) format('woff2')}}\n"
-            f'text{{font-family:{SANS};font-feature-settings:"tnum" 0}}\n{extra_css}</style>\n'
-            '<linearGradient id="dot" x1="0" y1="0" x2="1" y2="1">'
-            '<stop offset="0" stop-color="#ffc35c"/><stop offset=".45" stop-color="#ff7a3d"/>'
-            '<stop offset="1" stop-color="#ff4f81"/></linearGradient>\n')
+            f'text{{font-family:{SANS};font-feature-settings:"tnum" 0}}\n{extra_css}</style>\n')
 
 
-def card(w, h, t):
-    return f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12" fill="{t["surface"]}" stroke="{t["line"]}"/>\n'
+def card(w, h, t, x=0, y=0):
+    return f'<rect x="{x + .5}" y="{y + .5}" width="{w - 1}" height="{h - 1}" rx="12" fill="none" stroke="{t["border"]}"/>\n'
+
+
+def rule(x, y, w, t):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="1" fill="{t["rule"]}"/>\n'
 
 
 def lines(x, y, text, width, size, lh, fill, weight=400):
@@ -57,17 +59,40 @@ def lines(x, y, text, width, size, lh, fill, weight=400):
     return '\n'.join(out) + '\n', len(out)
 
 
+def n_wrapped(text, width):
+    return len(textwrap.wrap(text, width, break_on_hyphens=False))
+
+
+# GitHub shows a full-width desktop image at about 70% of its 1200 units, so its text is drawn
+# at about 1.4 times the size it should read at. A phone shows the 600-unit phone images at
+# 330 to 400px, so their text is drawn near 1.75 times: body 25 reads near 14px.
+
 # ---------------------------------------------------------------- banner
 
-HEAD_X = 734  # the headline block's left edge, so its longest line ends at x 1136
+HEAD = ('Agentic engineering,', 'from the first sketch', 'right into production.')
+
+# where each part sits: the wordmark's left edge, baseline and size; the name's left edge,
+# baseline and size; the role's baseline and size; the headline's left edge, first baseline,
+# size and line pitch; the band's bottom edge, at the site's 8 degree slant, given by its
+# heights at the left and right; the web address's right edge, baseline and size
+BANNERS = {
+    # the headline as a block on the right, the top of its first row level with the top of
+    # "raz" and its longest line ending at x 1136, clear of the band's rising edge
+    'desktop': dict(w=1200, h=420, word=(62, 150, 124), name=(66, 236, 30), role=(272, 24),
+                    headline=(734, 114, 44, 47), band=(420, 251.4), url=(1136, 384, 24)),
+    # one column: the wordmark, the name, then the headline across the full width
+    'phone': dict(w=600, h=640, word=(36, 150, 96), name=(38, 214, 32), role=(252, 26),
+                  headline=(36, 340, 57, 61), band=(580, 495.7), url=(564, 606, 26)),
+}
 
 
-def banner(t):
-    w, h = 1200, 420
-    mark_h = 1.4 * 124
-    shift = mark_h * 216 / 228 + 0.18 * 124  # the mark's width plus a 0.18em gap
-    a, b, c, d, base = t['band']
-    band_pts = f'0,0 1200,0 1200,{h - 168.6} 0,{h}'  # bottom edge at the site's 8 degree slant
+def banner(t, w, h, word, name, role, headline, band, url):
+    wx, base, size = word
+    k = size / 124
+    mark_h = 1.4 * size
+    shift = mark_h * 216 / 228 + 0.18 * size  # the mark's width plus a 0.18em gap
+    a, b, c, d, fill = t['band']
+    band_pts = f'0,0 {w},0 {w},{band[1]} 0,{band[0]}'
     css = ('.shine{animation:shine 7s cubic-bezier(.45,0,.2,1) infinite}'
            '@keyframes shine{from{transform:translateX(-700px)}to{transform:translateX(1500px)}}\n')
     s = head(w, h, "raz. Razvan Mocanu, principal engineer in London, 20+ years on the web. Agentic engineering, from the first sketch right into production.", t, css)
@@ -80,27 +105,27 @@ def banner(t):
           f'<circle cx="12" cy="12" r="1.25" fill="{t["dots"]}"/></pattern>\n'
           '<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
           '<stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>\n'
-          '<mask id="sweep"><rect class="shine" x="0" y="-100" width="420" height="560" fill="url(#beam)" transform="rotate(12)"/></mask>\n'
+          f'<mask id="sweep"><rect class="shine" x="0" y="-100" width="420" height="{h + 140}" fill="url(#beam)" transform="rotate(12)"/></mask>\n'
           f'<clipPath id="round"><rect width="{w}" height="{h}" rx="12"/></clipPath>\n'
           f'<clipPath id="bandclip"><polygon points="{band_pts}"/></clipPath>\n</defs>\n'
-          f'<g clip-path="url(#round)">\n<rect width="{w}" height="{h}" fill="{t["bg"]}"/>\n'
-          f'<g clip-path="url(#bandclip)">\n<rect width="{w}" height="{h}" fill="{base}"/>\n')
+          # no page colour under the band: GitHub's own background shows in the corner
+          f'<g clip-path="url(#round)">\n<g clip-path="url(#bandclip)">\n<rect width="{w}" height="{h}" fill="{fill}"/>\n')
     for i in range(4):
         s += f'<rect width="{w}" height="{h}" fill="url(#b{i})"/>\n'
+    hx, hy, hs, hl = headline
     s += (f'<rect width="{w}" height="{h}" fill="url(#lat)" opacity="{t["dots_a"]}"/>\n'
           f'<g mask="url(#sweep)"><rect width="{w}" height="{h}" fill="url(#lat)" opacity=".75"/></g>\n</g>\n'
-          + sweep(62, 150 - 0.27 * 124 - mark_h / 2, mark_h, t["ink"]) +
-          f'<text id="raz" x="{62 + shift:.1f}" y="150" font-size="124" font-weight="700" letter-spacing="-6.8" fill="{t["ink"]}">raz</text>\n'
-          f'<circle cx="{DOT_X + shift - 16.7 + DOT_R:.1f}" cy="{150 - DOT_R:.1f}" r="{DOT_R:.1f}" fill="{t["ink"]}"/>\n'  # the gradient dot would vanish into the band
-          # the name under the mark; the headline as a three-line block on the right, its last
-          # row on the name's baseline and clear of the band's rising edge
-          f'<text x="66" y="236" font-size="30" font-weight="600" letter-spacing="-.6" fill="{t["ink"]}">Razvan Mocanu</text>\n'
-          f'<text x="66" y="272" font-size="24" font-weight="400" fill="{t["ink"]}">Principal engineer, London</text>\n'
-          + ''.join(f'<text x="{HEAD_X}" y="{y}" font-size="44" font-weight="650" letter-spacing="-1.98" fill="{t["ink"]}">{line}</text>\n'
-                    for y, line in ((142, 'Agentic engineering,'), (189, 'from the first sketch'), (236, 'right into production.'))) +
-          f'<text x="1136" y="{h - 36}" text-anchor="end" font-size="24" font-weight="600" fill="{t["accent"]}">https://raz.engineer</text>\n'
+          + sweep(wx, base - 0.27 * size - mark_h / 2, mark_h, t["ink"]) +
+          f'<text id="raz" x="{wx + shift:.1f}" y="{base}" font-size="{size}" font-weight="700" letter-spacing="{-6.8 * k:.2f}" fill="{t["ink"]}">raz</text>\n'
+          # an ink dot: the site's gradient dot would vanish into the band
+          f'<circle cx="{wx + shift + (DOT_X - 62 - 16.7 + DOT_R) * k:.1f}" cy="{base - DOT_R * k:.1f}" r="{DOT_R * k:.1f}" fill="{t["ink"]}"/>\n'
+          f'<text x="{name[0]}" y="{name[1]}" font-size="{name[2]}" font-weight="600" letter-spacing="{-0.02 * name[2]:.2f}" fill="{t["ink"]}">Razvan Mocanu</text>\n'
+          f'<text x="{name[0]}" y="{role[0]}" font-size="{role[1]}" font-weight="400" fill="{t["ink"]}">Principal engineer, London</text>\n'
+          + ''.join(f'<text x="{hx}" y="{hy + i * hl}" font-size="{hs}" font-weight="650" letter-spacing="{-0.045 * hs:.2f}" fill="{t["ink"]}">{line}</text>\n'
+                    for i, line in enumerate(HEAD)) +
+          f'<text x="{url[0]}" y="{url[1]}" text-anchor="end" font-size="{url[2]}" font-weight="600" fill="{t["accent"]}">https://raz.engineer</text>\n'
           '</g>\n'
-          f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12" fill="none" stroke="{t["line"]}"/>\n</svg>\n')
+          f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12" fill="none" stroke="{t["border"]}"/>\n</svg>\n')
     return s
 
 
@@ -112,71 +137,146 @@ STACK = [
     ('Platform', 'Google Cloud, AWS, Azure, Vercel, Kubernetes, serverless containers, Terraform, GitHub Actions, Turborepo, CDNs and edge caching'),
     ('Quality and observability', 'Playwright, Cypress, Jest, security scanning, static analysis, SBOM and provenance, OpenTelemetry, tracing and alerting'),
 ]
+STACK_LABEL = 'Stack. ' + ' '.join(f'{a}: {b}.' for a, b in STACK)
 
-
-# GitHub shows a full-width image at about 70% of its 1200 units, so text is drawn at about
-# 1.4 times the size it should read at: body 21 reads near 15px, labels 19 near 13px.
 
 def stack(t):
     w = 1200
-    label = 'Stack. ' + ' '.join(f'{a}: {b}.' for a, b in STACK)
     col, gap, x0, lh = 540, 40, 40, 31
-    wrap = [textwrap.wrap(body, 48, break_on_hyphens=False) for _, body in STACK]
-    n = [max(len(wrap[i]), len(wrap[i + 1])) for i in (0, 2)]
+    n = [max(n_wrapped(STACK[i][1], 48), n_wrapped(STACK[i + 1][1], 48)) for i in (0, 2)]
     # Spacing comes from where the text is drawn. y is a row's title baseline: the title's box
     # starts 24 above it, and the last body line ends 46 + (lines - 1) * lh below it. The rules
     # between the rows sit with the same gap above and below, and the card has the same padding
     # top and bottom.
     pad, rule_gap = 34, 36
     y1 = pad + 24
-    rule = y1 + 46 + (n[0] - 1) * lh + rule_gap
-    y2 = rule + rule_gap + 24
+    rule_y = y1 + 46 + (n[0] - 1) * lh + rule_gap
+    y2 = rule_y + rule_gap + 24
     h = y2 + 46 + (n[1] - 1) * lh + pad
-    s = head(w, h, label, t) + '</defs>\n' + card(w, h, t)
+    s = head(w, h, STACK_LABEL, t) + '</defs>\n' + card(w, h, t)
     for i, (title, body) in enumerate(STACK):
         x = x0 + (i % 2) * (col + gap)
         y = y1 if i < 2 else y2
         if i >= 2:
-            s += f'<rect x="{x}" y="{rule}" width="{col}" height="1" fill="{t["line"]}"/>\n'
+            s += rule(x, rule_y, col, t)
         s += f'<text x="{x}" y="{y}" font-size="24" font-weight="600" letter-spacing="-.3" fill="{t["ink"]}">{escape(title)}</text>\n'
         s += lines(x, y + 40, body, 48, 21, lh, t['ink2'])[0]
     return s + '</svg>\n'
 
 
+def stack_phone(t):
+    """The four groups one under another, with the same spacing rules as the desktop card."""
+    w, x0, wrap, lh = 600, 32, 46, 36
+    pad, rule_gap = 34, 32
+    s, y = '', pad + 30  # a 30px title's box starts about 30 above its baseline
+    for i, (title, body) in enumerate(STACK):
+        if i:
+            s += rule(x0, y, w - 2 * x0, t)
+            y += rule_gap + 30
+        s += f'<text x="{x0}" y="{y}" font-size="30" font-weight="600" letter-spacing="-.4" fill="{t["ink"]}">{escape(title)}</text>\n'
+        text, n = lines(x0, y + 46, body, wrap, 25, lh, t['ink2'])
+        s += text
+        y += 46 + (n - 1) * lh + 8 + rule_gap  # 8: the last line's descenders
+    h = y - rule_gap + pad
+    return head(w, h, STACK_LABEL, t) + '</defs>\n' + card(w, h, t) + s + '</svg>\n'
+
+
 # ----------------------------------------------------------- project cards
 
-BODY_WRAP, BODY_LH = 48, 32
+PROJECTS = [
+    ('Iris', 'Creator and lead, The Telegraph',
+     "The Telegraph's AI teammate: governed, provider-neutral, and at home in desktop, Slack, GitHub, the web and coding tools.",
+     "It now has opinions. Some of them aren't mine."),
+    ('Lex', 'Founding engineer',
+     'Routes work to specialist AI agents through structured workflows, with a policy engine, cost tracking and full observability.',
+     'Every agent has a job. Every token has a receipt.'),
+]
+PROJECTS_LABEL = ' '.join(f'{a}. {b}. {c} {d}' for a, b, c, d in PROJECTS)
+
+# the sizes of one card: padding, title size and baseline, role size and baseline, the first
+# rule, body size, first baseline, line pitch and wrap, then the closing line's size, pitch and wrap
+CARD = {
+    'desktop': dict(w=590, pad=28, title=(28, 54), meta=(19, 83), rule1=114, body=(21, 154, 32, 48), aside=(20, 30, 60)),
+    'phone': dict(w=600, pad=32, title=(34, 64), meta=(24, 102), rule1=136, body=(25, 186, 36, 47), aside=(22, 30, 52)),
+}
 
 
-def project(t, title, meta, body, aside, n_lines):
-    # both cards sit side by side, so they share the height of the one with more lines
-    w = 590
-    rule2 = 154 + (n_lines - 1) * BODY_LH + 32
-    h = rule2 + 70
-    s = head(w, h, f'{title}. {meta}. {body} {aside}', t) + '</defs>\n' + card(w, h, t)
-    s += f'<text x="28" y="54" font-size="28" font-weight="600" letter-spacing="-.4" fill="{t["ink"]}">{escape(title)}</text>\n'
-    s += f'<text x="28" y="83" font-size="19" fill="{t["muted"]}">{escape(meta)}</text>\n'
-    s += f'<rect x="28" y="114" width="{w - 56}" height="1" fill="{t["soft"]}"/>\n'
-    s += lines(28, 154, body, BODY_WRAP, 21, BODY_LH, t['ink2'])[0]
-    s += f'<rect x="28" y="{rule2}" width="{w - 56}" height="1" fill="{t["soft"]}"/>\n'
-    s += f'<text x="28" y="{rule2 + 42}" font-size="20" font-weight="500" fill="{t["ink"]}">{escape(aside)}</text>\n'
-    return s + '</svg>\n'
+def project(t, c, x, y, title, meta, body, aside, n_body, n_aside):
+    """One card at (x, y). Cards that sit side by side share n_body and n_aside, so their
+    rules and closing lines line up."""
+    pad, w = c['pad'], c['w']
+    bs, by, blh, bwrap = c['body']
+    a_size, a_lh, a_wrap = c['aside']
+    rule2 = by + (n_body - 1) * blh + 32 + 8
+    a_y = rule2 + 12 + a_size * 1.5
+    h = round(a_y + (n_aside - 1) * a_lh + pad + 6)
+    s = card(w, h, t, x, y)
+    s += f'<text x="{x + pad}" y="{y + c["title"][1]}" font-size="{c["title"][0]}" font-weight="600" letter-spacing="-.4" fill="{t["ink"]}">{escape(title)}</text>\n'
+    s += f'<text x="{x + pad}" y="{y + c["meta"][1]}" font-size="{c["meta"][0]}" fill="{t["muted"]}">{escape(meta)}</text>\n'
+    s += rule(x + pad, y + c['rule1'], w - 2 * pad, t)
+    s += lines(x + pad, y + by, body, bwrap, bs, blh, t['ink2'])[0]
+    s += rule(x + pad, y + rule2, w - 2 * pad, t)
+    s += lines(x + pad, round(y + a_y), aside, a_wrap, a_size, a_lh, t['ink'], 500)[0]
+    return s, h
+
+
+def projects(t):
+    """Iris and Lex side by side, together as wide as the stack card above them."""
+    c = CARD['desktop']
+    n_body = max(n_wrapped(p[2], c['body'][3]) for p in PROJECTS)
+    n_aside = max(n_wrapped(p[3], c['aside'][2]) for p in PROJECTS)
+    body, h = '', 0
+    for i, p in enumerate(PROJECTS):
+        part, h = project(t, c, i * (c['w'] + 20), 0, *p, n_body, n_aside)
+        body += part
+    return head(1200, h, PROJECTS_LABEL, t) + '</defs>\n' + body + '</svg>\n'
+
+
+def projects_phone(t):
+    """Iris above Lex, 20 apart."""
+    c = CARD['phone']
+    body, y = '', 0
+    for p in PROJECTS:
+        part, h = project(t, c, 0, y, *p, n_wrapped(p[2], c['body'][3]), n_wrapped(p[3], c['aside'][2]))
+        body += part
+        y += h + 20
+    return head(c['w'], y - 20, PROJECTS_LABEL, t) + '</defs>\n' + body + '</svg>\n'
 
 
 # ----------------------------------------------------------------- graph
 
-def graph(t, cells):
-    w, h = 1200, 120
-    css = '.c{animation:tw 3.2s ease-in-out infinite}@keyframes tw{0%,100%{opacity:1}50%{opacity:.6}}\n'
-    s = head(w, h, 'A contribution graph. The squares are public. The work behind them stays private.', t, css) + '</defs>\n' + card(w, h, t)
+GRAPH_LABEL = 'A contribution graph. The squares are public. The work behind them stays private.'
+GRAPH_CSS = '.c{animation:tw 3.2s ease-in-out infinite}@keyframes tw{0%,100%{opacity:1}50%{opacity:.6}}\n'
+
+
+def squares(t, cells, x0, y0, size, pitch):
+    s = ''
     for i, level in enumerate(cells):
         col, row = divmod(i, 5)
-        x, y = 40 + col * 16, 22 + row * 16
         anim = f' class="c" style="animation-delay:-{(i * 0.07) % 3.2:.2f}s"' if level else ''
-        s += f'<rect x="{x}" y="{y}" width="12" height="12" rx="2.5" fill="{t["levels"][level]}"{anim}/>'
+        s += f'<rect x="{x0 + col * pitch}" y="{y0 + row * pitch}" width="{size}" height="{size}" rx="{size * 0.21:.1f}" fill="{t["levels"][level]}"{anim}/>'
+    return s
+
+
+def graph(t, cells):
+    w, h = 1200, 120
+    s = head(w, h, GRAPH_LABEL, t, GRAPH_CSS) + '</defs>\n' + card(w, h, t) + squares(t, cells, 40, 22, 12, 16)
     tx = 40 + (len(cells) // 5) * 16 + 40  # the text starts one gap after the last column
     s += (f'\n<text x="{tx}" y="54" font-size="29" font-weight="600" letter-spacing="-.5" fill="{t["ink"]}">The squares are public.</text>\n'
           f'<text x="{tx}" y="90" font-size="22" fill="{t["ink2"]}">The work behind them stays private.</text>\n</svg>\n')
+    return s
+
+
+def graph_phone(t, cells):
+    """Fewer, larger weeks across the top, the two lines under them."""
+    w, pitch, size = 600, 24, 18
+    cols = (w - 2 * 32 + pitch - size) // pitch
+    x0 = (w - (cols * pitch - (pitch - size))) / 2
+    grid_bottom = 32 + 5 * pitch - (pitch - size)
+    h = grid_bottom + 34 + 30 + 42 + 32
+    s = head(w, h, GRAPH_LABEL, t, GRAPH_CSS) + '</defs>\n' + card(w, h, t) + squares(t, cells[:cols * 5], x0, 32, size, pitch)
+    s += (f'\n<text x="{x0}" y="{grid_bottom + 34 + 30}" font-size="32" font-weight="600" letter-spacing="-.5" fill="{t["ink"]}">The squares are public.</text>\n'
+          f'<text x="{x0}" y="{grid_bottom + 34 + 30 + 42}" font-size="25" fill="{t["ink2"]}">The work behind them stays private.</text>\n</svg>\n')
     return s
 
 
@@ -188,21 +288,18 @@ GRAPH = ('0332434240343444232244032402412232344333224021022344430102322401422431
          '42333343433042203234444204434324023')
 cells = [int(level) for level in GRAPH[:40 * 5]]
 
-PROJECTS = {
-    'iris': ('Iris', 'Creator and lead, The Telegraph',
-             "The Telegraph's AI teammate: governed, provider-neutral, and at home in desktop, Slack, GitHub, the web and coding tools.",
-             "It now has opinions. Some of them aren't mine."),
-    'lex': ('Lex', 'Founding engineer',
-            'Routes work to specialist AI agents through structured workflows, with a policy engine, cost tracking and full observability.',
-            'Every agent has a job. Every token has a receipt.'),
-}
-n_lines = max(len(textwrap.wrap(body, BODY_WRAP, break_on_hyphens=False)) for _, _, body, _ in PROJECTS.values())
-
 for name, t in THEMES.items():
     suffix = '' if name == 'dark' else '-light'
-    files = {f'banner{suffix}.svg': banner(t), f'stack{suffix}.svg': stack(t), f'graph{suffix}.svg': graph(t, cells)}
-    for key, args in PROJECTS.items():
-        files[f'{key}{suffix}.svg'] = project(t, *args, n_lines=n_lines)
+    files = {
+        f'banner{suffix}.svg': banner(t, **BANNERS['desktop']),
+        f'banner-phone{suffix}.svg': banner(t, **BANNERS['phone']),
+        f'stack{suffix}.svg': stack(t),
+        f'stack-phone{suffix}.svg': stack_phone(t),
+        f'projects{suffix}.svg': projects(t),
+        f'projects-phone{suffix}.svg': projects_phone(t),
+        f'graph{suffix}.svg': graph(t, cells),
+        f'graph-phone{suffix}.svg': graph_phone(t, cells),
+    }
     for fname, content in files.items():
         io.open(os.path.join(OUT_DIR, fname), 'w', encoding='utf-8', newline='\n').write(content)
 print('written', sorted(os.listdir(OUT_DIR)))
